@@ -1,0 +1,394 @@
+/* 横向小屏的两栏菜单与竖屏的独立任务区，均给刘海和手势条留白。 */
+@media (max-height: 650px) and (min-width: 560px) {
+  .pause-screen {
+    padding: 3vh 8vw;
+    background: linear-gradient(90deg, #061522fa 0%, #123146e6 50%, #13293a55 100%);
+    align-items: safe center;
+  }
+  .pause-body {
+    width: min(77vw, 590px);
+  }
+  .pause-body nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4.8vw;
+    margin: 2.1vh 0;
+  }
+  .pause-body .menu-link {
+    height: clamp(34px, 10.6vh, 46px);
+    gap: 0.65em;
+  }
+  .pause-body h2 {
+    font-size: clamp(24px, 6vh, 33px);
+    margin: 0.42vh 0;
+  }
+  .pause-body .overline {
+    font-size: 11px;
+  }
+  .save-note {
+    font-size: 11px;
+  }
+  .chart-page {
+    min-height: 0;
+    height: 100%;
+    gap: 3vw;
+  }
+  .map-key {
+    height: 100%;
+    width: 32%;
+    min-width: 0;
+    max-width: 377px;
+    overflow: auto;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    padding-right: 0.8em;
+  }
+  .map-key h3 {
+    margin: 4px 0 7px;
+    font-size: 23px;
+  }
+  .map-key h4 {
+    margin-top: 8px;
+  }
+  .map-key p,
+  .map-key .menu-link {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  .map-key .menu-link {
+    padding: 0.37em 0;
+  }
+  .atlas {
+    width: min(50vw, 71vh);
+  }
+  .answers {
+    max-height: 61.5vh;
+    overflow: auto;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
+  .answer {
+    flex: none;
+  }
+  .speech {
+    left: 10%;
+    right: 10%;
+  }
+}
+@media (max-height: 500px) {
+  .settled,
+  .confirm,
+  .bells {
+    overflow: auto;
+    touch-action: pan-y;
+    align-items: safe center;
+    padding-block: 2.2vh;
+  }
+  .settled h2 {
+    font-size: clamp(28px, 8.5vh, 38px);
+    margin: 0.18em 0;
+  }
+  .settled article {
+    width: min(84vw, 787px);
+  }
+  .settled .outcome {
+    font-size: clamp(13px, 3.8vh, 16px);
+    line-height: 1.55;
+  }
+  .settled .cause,
+  .settled .remark {
+    font-size: 13px;
+    margin-top: 1.4vh;
+  }
+  .settled nav,
+  .settled .tide-counter,
+  .settled-tail {
+    margin-top: 1.95vh;
+  }
+  .tripod span {
+    display: none;
+  }
+  .title-links {
+    margin-top: 2.41vh;
+  }
+  .camera-help {
+    display: none;
+  }
+  .compass-hint {
+    top: 22.5%;
+    bottom: auto;
+  }
+  .popup {
+    top: 33.5%;
+    font-size: 13px;
+  }
+}
+@media (pointer: coarse) {
+  .title-screen kbd,
+  .settled kbd,
+  .confirm kbd,
+  .skip kbd,
+  .fishing kbd,
+  .adjuster nav kbd,
+  .tool kbd {
+    display: none;
+  }
+  #hud .top-tools button[data-cmd='map'] {
+    display: none;
+  }
+  .answers {
+    z-index: 3;
+  }
+  .film .skip {
+    min-height: 38px;
+    min-width: 84px;
+  }
+  .answer {
+    touch-action: manipulation;
+  }
+  .folio .close {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  body {
+    --edge: max(17px, env(safe-area-inset-left));
+  }
+  #hud .hud-corner {
+    left: max(15px, env(safe-area-inset-left));
+  }
+  #hud .top-tools {
+    right: max(15px, env(safe-area-inset-right));
+  }
+  .menu-link {
+    touch-action: manipulation;
+  }
+  .hud-bottom button:active,
+  .touch button:active {
+    color: #243951;
+    background: #ffd997;
+  }
+  .caption,
+  .popup,
+  #notice {
+    white-space: normal;
+    line-height: 1.55;
+    text-align: center;
+    width: max-content;
+    max-width: 85vw;
+  }
+  .hud-corner .quest {
+    padding-block: 5px;
+  }
+}
+@media (pointer: coarse) and (max-width: 680px) and (orientation: portrait) {
+  #hud .hud-corner {
+    gap: 7px;
+    top: calc(16px + env(safe-area-inset-top));
+  }
+  #hud .top-tools {
+    gap: 6px;
+    top: calc(16px + env(safe-area-inset-top));
+  }
+  .hud-bottom {
+    bottom: calc(8.35vh + 70px + env(safe-area-inset-bottom));
+  }
+  #stick {
+    bottom: calc(7vh + env(safe-area-inset-bottom));
+  }
+  .touch button {
+    bottom: calc(7.5vh + env(safe-area-inset-bottom));
+  }
+  .hud-corner .quest {
+    max-width: 78vw;
+  }
+  .region b {
+    font-size: 16px;
+  }
+  .region span {
+    font-size: 11px;
+  }
+  #interact,
+  .sailing-panel #interact {
+    left: 50%;
+    bottom: calc(28.3% + env(safe-area-inset-bottom));
+  }
+  #course,
+  #tunnel-way,
+  .compass-hint {
+    top: 25.7%;
+    bottom: auto;
+    font-size: 13px;
+  }
+  #knots {
+    font-size: 14px;
+    padding: 3px 8px;
+    margin-right: 4px;
+  }
+  .sailing-panel .hud-bottom {
+    gap: 10px;
+  }
+  .sailing-panel .point small {
+    font-size: 12px;
+  }
+  .glance {
+    top: calc(10vh + 32px);
+    width: 38px;
+    height: 38px;
+  }
+  .glance .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .popup {
+    top: 33%;
+  }
+  .start-menu {
+    position: relative;
+    bottom: calc(-1vh + env(safe-area-inset-bottom));
+  }
+  .title-foot {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .title-body {
+    top: calc(11% + env(safe-area-inset-top));
+    height: calc(74% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .speech {
+    bottom: max(4vh, env(safe-area-inset-bottom));
+  }
+  .answers {
+    max-height: 49vh;
+    overflow: auto;
+    touch-action: pan-y;
+  }
+  .answer {
+    flex: none;
+    min-height: 46px;
+  }
+  .read-progress {
+    bottom: 2.2vh;
+    right: 5vw;
+  }
+  .book-description {
+    width: 100%;
+  }
+}
+@media (pointer: coarse) and (max-width: 356px) {
+  .hud-corner .mini-casing {
+    width: 66px;
+  }
+  .hud-corner .region b {
+    font-size: 14px;
+  }
+  #hud .top-tools {
+    gap: 3px;
+    right: 9px;
+  }
+  #hud .tool {
+    width: 32px;
+    height: 32px;
+  }
+  .hud-corner .quest {
+    top: 68px;
+  }
+  #stick {
+    width: 87px;
+  }
+  .hud-bottom button,
+  .touch button {
+    width: 49px;
+    height: 49px;
+  }
+  .touch #run {
+    right: calc(5vw + 60px);
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 550px) {
+  .hud-corner {
+    gap: 9px;
+  }
+  .hud-corner .quest {
+    max-width: 37vw;
+  }
+  .hud-corner .quest b,
+  .hud-corner .quest span {
+    font-size: 12px;
+  }
+  .glance {
+    top: calc(9vh + 33px);
+    height: 34px;
+    width: 34px;
+    right: 4vw;
+  }
+  #course,
+  #tunnel-way {
+    top: 22.2%;
+    bottom: auto;
+  }
+  .touch button {
+    width: 49px;
+    height: 49px;
+  }
+  #interact {
+    min-height: 39px;
+    font-size: 14px;
+  }
+  .hud-bottom {
+    gap: 7px;
+    right: 5vw;
+    bottom: calc(7vh + 61px);
+  }
+  #knots {
+    font-size: 13px;
+  }
+  .sailing-panel #interact {
+    left: 59%;
+    bottom: 28%;
+  }
+  .touch #run {
+    right: calc(5vw + 59px + env(safe-area-inset-right));
+  }
+  .sailing-panel .hud-bottom {
+    gap: 7px;
+  }
+  .glance .icon {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  .folio header h2 {
+    display: none;
+  }
+  .folio nav {
+    overflow-x: auto;
+  }
+  .folio .close {
+    min-width: 34px;
+  }
+}
+
+/* 矮横屏让出上半幅给白沙湾的鱼，拦截条与捞鱼键仍在拇指可及处。 */
+@media (max-height: 460px) and (orientation: landscape) {
+  .fishing article .overline {
+    display: none;
+  }
+  .fishing article {
+    margin-bottom: 0;
+    padding: 2vh 6vw;
+  }
+  .fishing h2 {
+    font-size: 20px;
+    margin: 3px 0 5px;
+  }
+  .fishing p {
+    margin: 0.35em 0;
+    line-height: 1.35;
+    font-size: 14px;
+  }
+  .fishing .fish-track {
+    margin: 0.9em auto;
+  }
+  .fishing article button {
+    min-height: 37px;
+  }
+}

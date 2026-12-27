@@ -1,0 +1,321 @@
+/* 留出左手边的实时海岛，拨动表针时可以看到暖霞和雾气靠近。 */
+.tide-panel {
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  background: linear-gradient(to left, #06152370, transparent 58%);
+}
+.sky-shade {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+}
+.tide-panel article {
+  width: min(418px, 93vw);
+  height: 100%;
+  overflow: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  padding: clamp(18px, 4.2vh, 58px) clamp(22px, 3vw, 42px) calc(26px + env(safe-area-inset-bottom));
+  background: linear-gradient(170deg, #092536e8 0%, #123a49ed 40%, #0a1c30f5 100%);
+  border-left: 1px solid #dfe4c955;
+  box-shadow: -12px 0 46px #0e223932;
+  position: relative;
+  backdrop-filter: blur(16px);
+  animation: open-clock 0.3s ease-out both;
+}
+@keyframes open-clock {
+  from {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.tide-panel header,
+.tide-panel footer,
+.dial-row,
+.day-options,
+.jump-to,
+.return-fate,
+.scene-link {
+  display: flex;
+  align-items: center;
+}
+.tide-panel header {
+  justify-content: space-between;
+}
+.dial-row {
+  justify-content: center;
+  gap: clamp(20px, 2.4vw, 36px);
+  margin: clamp(15px, 3.8vh, 50px) 0 12px;
+}
+.tide-panel h2 {
+  font: 600 clamp(21px, 1.9vw, 30px) var(--serif);
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.tide-panel output {
+  display: block;
+  color: #fffbef;
+  font:
+    500 clamp(31px, 2.91vw, 44px)/1.44 'Baskerville',
+    'Songti SC',
+    serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.tide-panel .stroll-flow {
+  border: 0;
+  min-height: 36px;
+  font-size: 13px;
+  width: 119px;
+  padding: 0;
+  gap: 10px;
+}
+.sun-dial {
+  position: relative;
+  color: #dec99f;
+  width: min(17vw, 17.4vh, 156px);
+  aspect-ratio: 1;
+  border: 1px solid #ecddae4a;
+  border-radius: 50%;
+  background: radial-gradient(circle, #71959b2b, #113a4ab3 65%);
+  box-shadow: 0 0 0 5px #aac7b408;
+}
+.sun-dial svg,
+.sun-hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sun-hand i {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff9ca;
+  background: #ffd485;
+  box-shadow:
+    0 0 14px #ffe2a8,
+    0 0 0 3px #ffd99121;
+}
+.sun-dial b,
+.sun-dial em {
+  position: absolute;
+  display: block;
+  width: 100%;
+  text-align: center;
+  top: 16.5%;
+  font: 600 11px var(--serif);
+}
+.sun-dial em {
+  top: auto;
+  bottom: 16.5%;
+}
+.hour-track {
+  position: relative;
+  margin: 25px 0 13px;
+}
+.hour-track:before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 8px;
+  height: 7px;
+  background: linear-gradient(90deg, #4f6da6, #f89a83 25%, #ffe4a3 42%, #c6f7ff 57%, #ee9670 75%, #4b6599);
+  border-radius: 8px;
+}
+.hour-track input {
+  position: relative;
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 23px;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.hour-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fffadc;
+  border: 3px solid #123044;
+  box-shadow: 0 0 0 1.5px #ffefbf;
+}
+.hour-track input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fffadc;
+  border: 3px solid #123044;
+  box-shadow: 0 0 0 1.5px #ffefbf;
+}
+.day-options {
+  gap: 4px;
+  padding: 4px;
+  background: #02132655;
+  border: 1px solid #bfdccc25;
+  border-radius: 4px;
+}
+.day-options button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  gap: 7px;
+  font-size: 14px;
+  color: #d9ebe7;
+  letter-spacing: 0.04em;
+}
+.day-options .icon {
+  width: 19px;
+  height: 19px;
+}
+.day-options button[aria-pressed='true'],
+.day-options button[aria-pressed='true']:hover {
+  background: #ffdfaa;
+  color: #143143;
+  border-radius: 2px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px #18364738;
+}
+.tide-panel h3 {
+  font: 600 17px/1.64 var(--serif);
+  letter-spacing: 0.16em;
+  margin: clamp(12px, 2.7vh, 36px) 0 9px;
+  color: #ffebc4;
+}
+.jump-to {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 21px;
+}
+.scene-link {
+  min-height: clamp(35px, 5.1vh, 52px);
+  font-size: 14px;
+  letter-spacing: 0.11em;
+  gap: 0.77em;
+  text-align: left;
+  border-bottom: 1px solid #cad7b924;
+}
+.scene-link .icon {
+  height: 16px;
+  width: 16px;
+  color: #bbd7d2;
+}
+.tide-panel footer {
+  margin-top: 27px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+}
+.tide-panel p {
+  font-size: 13px;
+  letter-spacing: 0.025em;
+  color: #adcacd;
+}
+.tide-panel p .icon {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+}
+.return-fate {
+  gap: 8px;
+  min-height: 39px;
+  font-size: 14px;
+  color: var(--gold);
+}
+.return-fate .icon {
+  width: 15px;
+  height: 15px;
+}
+.settled-tail {
+  flex-wrap: wrap;
+  row-gap: 7px;
+}
+@media (max-height: 678px) {
+  .tide-panel article {
+    padding-block: 15px;
+    width: min(358px, 95vw);
+  }
+  .sun-dial {
+    width: 106px;
+  }
+  .dial-row {
+    margin-block: 3px;
+  }
+  .hour-track {
+    margin-block: 9px;
+  }
+  .day-options button {
+    min-height: 33px;
+  }
+  .tide-panel h3 {
+    font-size: 15px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  .tide-panel footer {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .tide-panel {
+    align-items: flex-end;
+  }
+  .tide-panel article {
+    width: 100%;
+    height: auto;
+    max-height: 76dvh;
+    border-left: 0;
+    border-top: 1px solid #ffe6aa69;
+    padding: 14px 5.5vw calc(20px + env(safe-area-inset-bottom));
+  }
+  .sun-dial {
+    width: min(116px, 14vh);
+  }
+  .dial-row {
+    margin-block: 4px;
+  }
+  .tide-panel h3 {
+    margin-block: 10px 6px;
+  }
+  .jump-to {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .scene-link {
+    min-height: 37px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    gap: 5px;
+  }
+  .hour-track {
+    margin-block: 7px;
+  }
+  .tide-panel footer {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .day-options button {
+    font-size: 13px;
+  }
+  .rain-or-sun button {
+    gap: 4px;
+  }
+  .scene-link {
+    font-size: 12px;
+  }
+}

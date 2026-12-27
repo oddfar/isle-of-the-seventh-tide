@@ -1,0 +1,81 @@
+import { expedition } from './expedition.mjs'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+const t = await expedition('留影姿势')
+const { page, load, restore, waitMode, shot, press, cmd, wait } = t
+const sample = async (n, label, ms = 815) => {
+  await press(String(n + 3))
+  await shot(label, ms)
+  const pose = await page.evaluate(() => {
+    const { game, island } = window.preview
+    return [game.lens.gesture, game.lens.action, island.directorPose?.action, game.lens.frozen]
+  })
+  console.log('镜中', pose)
+  assert.equal(pose[0], n)
+}
+try {
+  await load()
+  await cmd('new')
+  await t.advance()
+  await waitMode('play')
+  await press('c')
+  await waitMode('camera')
+  await page.mouse.wheel(0, -400)
+  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -126)
+  await press('z')
+  await shot('01-菜单')
+  await cmd('lens-pick-1')
+  await shot('02-比耶', 940)
+  await sample(2, '03-比心')
+  await press('h', 451)
+  assert.equal(await page.locator('#viewfinder').evaluate((e) => getComputedStyle(e).opacity), '0')
+  await shot('03a-隐藏相机', 123)
+  await press('h', 451)
+  assert.equal(await page.locator('#viewfinder').evaluate((e) => getComputedStyle(e).opacity), '1')
+  await press('g')
+  await sample(3, '04-定格听风')
+  await sample(4, '05-定格接雨')
+  await sample(5, '06-自然')
+  await press('5', 730)
+  await press('f', 452)
+  await page.waitForSelector('#last-photo:visible')
+  await cmd('lens-album')
+  await page.waitForSelector('.photo-image:visible')
+  await shot('07-相册')
+  const hit = page.waitForEvent('download')
+  await cmd('print-download')
+  const jpg = await hit
+  await jpg.saveAs(path.join(t.dir, '相机直出.jpg'))
+  await press('Escape')
+  await waitMode('play')
+  await restore('tests/存档/试飞二-经过-lightDoor.json')
+  await press('c')
+  await sample(2, '08-观测台')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await cmd('lens-pose')
+  await shot('09-竖屏')
+  await cmd('lens-pick-3')
+  await shot('10-高空听风', 941)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await cmd('lens-pose')
+  await shot('11-横屏')
+  await cmd('lens-pick-4')
+  await shot('12-高空接雨', 942)
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await restore('tests/存档/邮局全程二-石门下.json')
+  await press('c')
+  await sample(1, '13-洞中比耶')
+  await restore('tests/存档/试飞二-在空中.json')
+  await press('c')
+  await waitMode('camera')
+  assert.equal(await page.locator('[data-cmd=lens-pose]:visible').count(), 0)
+  await press('z')
+  await wait(178)
+  assert.ok(await page.evaluate(() => window.preview.island.directorPose.action === 'glide'))
+  assert.deepEqual(t.issues, [])
+} catch (e) {
+  await shot('未通过', 105)
+  throw e
+} finally {
+  await t.browser.close()
+}

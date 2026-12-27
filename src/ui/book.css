@@ -1,0 +1,256 @@
+/* 一页画，一页札记。缩略图只会加载已经发现的画。 */
+.book {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: clamp(28px, 5.32vw, 117px);
+  align-items: center;
+  padding-bottom: 2vh;
+}
+.book-plate {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+}
+.plate-image,
+.plate-missing {
+  position: relative;
+  width: min(100%, 95vh);
+  aspect-ratio: 3/2;
+  box-shadow: 0 12px 33px #030e1c75;
+  padding: 0;
+  display: block;
+}
+.plate-image img,
+.thumbs img {
+  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.plate-image .icon {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  border-radius: 4px;
+  padding: 7px;
+  background: #10293aae;
+  color: #fff4d8;
+  width: 36px;
+  height: 36px;
+}
+.plate-image {
+  cursor: zoom-in;
+}
+.plate-missing {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  justify-items: center;
+  gap: 17px;
+  border: 1px solid #dcb68069;
+  outline: 1px solid #efcd923b;
+  outline-offset: -10px;
+  color: #c5c6b89c;
+  background: radial-gradient(ellipse, #4c7380a8, #192e40ab);
+}
+.plate-missing .icon {
+  height: 64px;
+  width: 64px;
+  stroke-width: 0.7;
+}
+.plate-missing i {
+  font: 500 19px var(--serif);
+  letter-spacing: 0.15em;
+}
+.book-description {
+  max-width: 530px;
+  justify-self: start;
+  min-width: 0;
+  width: 100%;
+  padding-right: 1vw;
+}
+.book-description h3 {
+  margin: 0.47em 0 0.23em;
+  font-size: clamp(28px, 2.38vw, 49px);
+  letter-spacing: 0.13em;
+}
+.postmark {
+  color: #c3dace;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.16em;
+  font-size: 14px;
+}
+.painting-quote {
+  min-height: 22.3vh;
+  border-top: 1px solid var(--line);
+  margin-top: 3vh;
+  padding: 2.1vh 0 2.6vh;
+}
+.painting-quote p {
+  color: #f3f1e7;
+  font: 400 clamp(15px, 1.18vw, 22px)/1.9 var(--serif);
+  letter-spacing: 0.035em;
+  text-align: justify;
+  margin-bottom: 0.6em;
+}
+.turns,
+.thumbs {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.turns {
+  color: var(--gold);
+  font: 500 15px var(--serif);
+  margin-bottom: 18px;
+}
+.turns button {
+  width: 37px;
+  height: 32px;
+  border: 1px solid var(--line);
+}
+.turns button:hover {
+  border-color: var(--gold);
+}
+.back-leaf svg {
+  transform: rotate(180deg);
+}
+.thumbs {
+  gap: clamp(4px, 0.75vw, 16px);
+}
+.thumbs button {
+  padding: 0;
+  aspect-ratio: 3/2;
+  position: relative;
+  background: #17364377;
+  border: 1px solid #aeb9ad54;
+  color: #91aaa4;
+  display: grid;
+  place-items: center;
+  flex: 1;
+}
+.thumbs .icon {
+  width: 17px;
+  height: 17px;
+}
+.thumbs .open {
+  border: 2px solid #ffdc8a;
+  box-shadow: 0 0 0 3px #f4cf761f;
+}
+.view-original {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  z-index: 10;
+  background: #031528f5;
+  cursor: zoom-out;
+}
+.view-original img {
+  max-width: 100%;
+  max-height: 100vh;
+  object-fit: contain;
+}
+.view-original span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #102334ce;
+  color: white;
+  position: absolute;
+  right: 3.4vw;
+  top: 3.4vh;
+}
+@media (max-height: 620px) {
+  .book {
+    gap: 4vw;
+    grid-template-columns: 1.48fr 1fr;
+    min-height: 281px;
+  }
+  .book-description h3 {
+    font-size: 23px;
+    margin: 0.3em 0;
+  }
+  .painting-quote {
+    min-height: 0;
+    margin-top: 8px;
+    padding: 7px 0;
+  }
+  .painting-quote p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0.41em;
+  }
+  .thumbs {
+    max-width: 300px;
+  }
+  .turns {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 850px) {
+  .folio header {
+    gap: 2vw;
+  }
+  .folio header h2 {
+    font-size: 17px;
+  }
+  .folio nav {
+    gap: 1vw;
+  }
+  .tab {
+    font-size: 12px;
+    padding: 9px 3px;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .book {
+    display: block;
+    height: auto;
+  }
+  .book-plate {
+    height: auto;
+  }
+  .book-description {
+    margin: 3vh auto;
+    padding: 0;
+  }
+  .painting-quote {
+    margin-top: 2vh;
+    padding: 1.3vh 0;
+    min-height: 0;
+  }
+  .folio nav {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 0.85em;
+    touch-action: pan-x;
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .folio nav button {
+    flex-shrink: 0;
+  }
+}
+.book-link {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.56em;
+  color: #e3c58a !important;
+  font-size: 15px;
+  margin-top: 0.7em;
+}
+.book-link .icon:last-child {
+  width: 1em;
+  margin-inline-start: 1.04em;
+}

@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1692" height="972"
+  role="img" aria-labelledby="heading" aria-describedby="summary" xml:lang="zh-CN" style="background:#103d40;width:100%;height:100%">
+  <title id="heading">归乡站导览</title>
+  <desc id="summary">从出站口面向列车，先到左后方的检票窗口。折回月台，从七号车门进入七号车厢，右转到靠窗的座位。左转依次经过七号行李架、六号餐车和最后一扇窗。月台左边有旧皮箱、慢一分的钟和木椅，右边有归乡站牌和火车头。红邮筒在检票窗口旁，另一座站房是花房茶铺，两屋之间通往麦田小径。朱红箭头指示乘车方向。步行时按 M 选地点、T 引路、F 互动、J 看车票。</desc>
+  <defs>
+    <style>
+      text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif; fill:#153e3d }
+      .song { font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif }
+      .place text { text-anchor:middle; font-size:30px; font-weight:700; letter-spacing:1px }
+      .place .badge { fill:#ffedc3; stroke:#174242; stroke-width:3 }
+      .place .shade { fill:#2b2924; fill-opacity:.32 }
+      .main .badge { fill:#a13b29; stroke:#fff0c4 }
+      .main text { fill:#fff3ce }
+      .top .badge { fill:#15474a; stroke:#f5d992 }
+      .top text { fill:#fff3cf }
+      .link { fill:none; stroke:#183f40; stroke-width:4; stroke-linecap:round; stroke-linejoin:round }
+      .key { font-size:24px; font-family:Georgia,"Times New Roman",serif; font-weight:bold; text-anchor:middle; fill:#153e3d }
+      .intro { font-size:27px; font-weight:600; fill:#fff0c5 }
+      .note { font-size:25px; font-weight:500; fill:#f9e6b9 }
+      .ink { stroke:#193e3d; stroke-linejoin:round; stroke-linecap:round }
+
+      .tallNames text { fill:#ffedc5 }
+      @media (max-aspect-ratio: 4/5) {
+        #portrait { display:block }
+        #landscape { display:none }
+      }
+    </style>
+    <linearGradient id="brass" x2="0.35" y2="1">
+      <stop stop-color="#f8d98c"/><stop offset=".35" stop-color="#bd8143"/><stop offset=".63" stop-color="#f9d689"/><stop offset="1" stop-color="#ae6837"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#39878a"/><stop offset=".54" stop-color="#93b3a0"/><stop offset="1" stop-color="#ffe4a6"/>
+    </linearGradient>
+    <linearGradient id="fields" x2=".24" y2="1">
+      <stop stop-color="#a49e51"/><stop offset=".52" stop-color="#d3a548"/><stop offset="1" stop-color="#dda550"/>
+    </linearGradient>
+    <linearGradient id="car" x2="0" y2="1">
+      <stop stop-color="#24665e"/><stop offset=".28" stop-color="#39877c"/><stop offset=".62" stop-color="#1b665f"/><stop offset="1" stop-color="#114747"/>
+    </linearGradient>
+    <linearGradient id="boiler" x2="0" y2="1">
+      <stop stop-color="#2b5b59"/><stop offset=".26" stop-color="#529388"/><stop offset=".58" stop-color="#1a5453"/><stop offset="1" stop-color="#123d43"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".1" y2="1">
+      <stop stop-color="#df9150"/><stop offset=".54" stop-color="#ffe6a9"/><stop offset="1" stop-color="#ffd17c"/>
+    </linearGradient>
+    <linearGradient id="slate" x2="0" y2="1">
+      <stop stop-color="#63706a"/><stop offset=".54" stop-color="#465b55"/><stop offset="1" stop-color="#183d40"/>
+    </linearGradient>
+    <linearGradient id="stub" x2=".3" y2="1">
+      <stop stop-color="#115052"/><stop offset=".68" stop-color="#143e42"/><stop offset="1" stop-color="#123237"/>
+    </linearGradient>
+    <pattern id="brick" width="73" height="32" patternUnits="userSpaceOnUse">
+      <rect width="73" height="32" fill="#edcf99"/>
+      <path d="M1 1h34v14H1Zm36 16h34v14H37Z" fill="#f1d7a4"/>
+      <path d="M0 0H73M0 16H73M0 0V16M36 16V32M73 0V16" stroke="#ad8052" stroke-opacity=".45" fill="none"/>
+      <path d="M5 11h13m33 9h11" stroke="#af8058" stroke-opacity=".28"/>
+    </pattern>
+    <pattern id="rail" width="29" height="35" patternUnits="userSpaceOnUse">
+      <rect width="29" height="35" fill="#957143"/>
+      <path d="M4 3l14 -1v31L5 34Z" fill="#73503b" stroke="#3b493d" stroke-width="2"/>
+      <path d="M8 3v26M0 6h29M0 29h29" stroke="#c3955f" stroke-width="2"/>
+    </pattern>
+    <pattern id="roof" width="22" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0H22V16H0Z" fill="#b35136"/>
+      <path d="M0 3q5 3 11 0q6 -3 11 0M11 3v13M0 3v13" stroke="#743e30" stroke-width="2" fill="none"/>
+      <path d="M4 6v9m11 -9v9" stroke="#f1a05b" stroke-width="3" opacity=".8"/>
+    </pattern>
+    <pattern id="grain" width="47" height="47" patternUnits="userSpaceOnUse">
+      <path d="M0 8h6m12 6h17M4 40h8m11 -5h6M38 5h4" stroke="#fff3c9" stroke-width="1.25" opacity=".5"/>
+      <path d="M13 21h7m14 5h9M6 3h4m-3 27h5M26 44h5" stroke="#573727" opacity=".36"/>
+    </pattern>
+    <g id="ear">
+      <path d="M0 33Q2 6 -4 -28" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      <path d="M0 27Q-15 12 -11 4Q-4 9 0 27M0 14Q8 -3 13 -2Q14 5 0 14M0 3Q-10 -1 -10 -10Q-3 -8 0 3M-1 -5Q0 -17 7 -18Q8 -9 -1 -5M-2 -12Q-12 -17 -11 -24Q-5 -23 -2 -12M-3 -17Q1 -29 4 -29Q6 -21 -3 -17M-4 -24Q-12 -29 -9 -37Q-4 -35 -4 -24" fill="currentColor"/>
+    </g>
+    <pattern id="wheat" width="122" height="93" patternUnits="userSpaceOnUse">
+      <path d="M-12 41Q38 14 114 23L108 35Q69 23 -12 54Z M30 90Q70 58 145 55L145 65Q74 73 30 90" fill="#f8d46f" opacity=".36"/>
+      <g transform="skewX(12)">
+        <use xlink:href="#ear" transform="translate(24 43) scale(.83)" color="#f4d378"/>
+        <use xlink:href="#ear" transform="translate(55 66) scale(.66)" color="#b98137"/>
+        <use xlink:href="#ear" transform="translate(86 53) scale(.88)" color="#ffdc82"/>
+        <use xlink:href="#ear" transform="translate(-1 80) scale(.75)" color="#b98439"/>
+        <use xlink:href="#ear" transform="translate(51 2) scale(.54)" color="#a07c3f"/>
+      </g>
+      <path d="M14 48l-4 -8m76 22l-7 -8M53 30l-3 -8m16 53l-3 -8" stroke="#fdf2aa" stroke-width="2.5"/>
+    </pattern>
+    <g id="bloom">
+      <path d="M0 0q-17 -2 -10 -9q5 -5 10 5q0 -13 7 -10q8 4 -3 13q13 -5 13 3q-2 8 -14 2q8 9 1 11q-7 1 -6 -11q-7 12 -13 5Q-19 2 0 0" fill="currentColor"/>
+      <circle r="4.3" fill="#ad542b"/>
+    </g>
+    <g id="bush">
+      <path d="M-54 15Q-75 -6 -53 -22Q-42 -24 -34 -22Q-34 -43 -8 -46Q10 -47 18 -34Q45 -42 50 -18Q70 -13 56 10Q41 25 6 22Q-23 27 -54 15" fill="#244f3e"/>
+      <path d="M-51 -6Q-47 -30 -19 -20Q-20 -34 -3 -42Q13 -43 18 -30Q39 -40 44 -16L40 -3L19 -11Q15 1 3 -2Q-22 8 -22 -12Z" fill="#61783d"/>
+      <path d="M-24 13Q-40 5 -33 -11Q-19 -14 -12 -1Q-9 -16 2 -12Q11 -7 -1 6Q14 3 19 13Z" fill="#81924a"/>
+      <path d="M-31 -26q-1 -11 11 -9m22 13q4 -15 12 -10m11 16q13 -9 14 2" fill="none" stroke="#9eaa50" stroke-width="5"/>
+      <use xlink:href="#bloom" transform="translate(-39 -5) scale(.48)" color="#ffedac"/>
+      <use xlink:href="#bloom" transform="translate(-21 -13) scale(.28)" color="#ffedac"/>
+      <use xlink:href="#bloom" transform="translate(31 -2) scale(.32)" color="#ffb747"/>
+    </g>
+    <g id="tree">
+      <ellipse cx="9" cy="3" rx="60" ry="15" fill="#755735" opacity=".38"/>
+      <path d="M-14 3L-7 -57L-32 -86L-26 -97L-2 -78L19 -108L27 -94L7 -52L16 2Z" fill="#633f26" stroke="#3a4335" stroke-width="3"/>
+      <path d="M-8 -7L-1 -55L-5 -18Z" fill="#dc9950"/>
+      <use xlink:href="#bush" transform="translate(9 -88) scale(1.35 1.55)"/>
+      <use xlink:href="#bush" transform="translate(-39 -72) scale(.91)"/>
+      <use xlink:href="#bush" transform="translate(35 -65) scale(.79)"/>
+      <path d="M-64 -126q6 -24 23 -29q-3 -21 35 -30q34 -5 45 21q33 -3 33 32q-13 -6 -27 13q-27 4 -38 -11q-18 25 -42 8q-8 9 -29 12Z" fill="#9ba14a"/>
+      <path d="M-38 -145Q-25 -174 7 -176Q34 -175 33 -151Q9 -155 -2 -140L-11 -151Z" fill="#d0bc56"/>
+    </g>
+    <g id="rim" class="ink" stroke-width="3">
+      <circle r="22.5" fill="#222e34"/><circle r="17.5" fill="#92442d" stroke="#cd9561"/>
+      <path d="M-15 0H15M0 -15V15M-11 -11L11 11M-11 11L11 -11" stroke="#473c33" stroke-width="3.5"/>
+      <circle r="6" fill="#e7b062" stroke-width="2"/>
+    </g>
+    <g id="bogie">
+      <use xlink:href="#rim" transform="translate(-21 0) scale(.74)"/>
+      <use xlink:href="#rim" transform="translate(21 0) scale(.74)"/>
+      <path d="M-32 -6H30L26 3H-25Z" fill="#536061" stroke="#22363b" stroke-width="3"/>
+      <circle cx="-21" r="4" fill="#dca661"/><circle cx="21" r="4" fill="#dca661"/>
+    </g>
+    <g id="pane" class="ink" stroke-width="3">
+      <rect x="-22" y="-19" width="44" height="38" rx="5" fill="url(#light)"/>
+      <path d="M-20 -17Q-5 -16 -18 13L-20 15ZM19 -17Q3 -15 17 10L20 14Z" fill="#c56c3d" stroke="none"/>
+      <path d="M-20 -9H20" stroke="#61553b" stroke-width="2"/>
+      <path d="M-23 19H22" stroke="#f9dc95" stroke-width="3"/>
+    </g>
+    <g id="coach">
+      <rect x="4" y="185" width="473" height="27" rx="6" fill="#203339"/>
+      <use xlink:href="#bogie" x="66" y="218"/><use xlink:href="#bogie" x="416" y="218"/>
+      <g class="ink" stroke-width="3">
+        <rect x="0" y="126" width="481" height="82" rx="6" fill="url(#car)"/>
+        <path d="M-2 132Q2 111 19 110H461Q479 110 483 132Z" fill="url(#slate)"/>
+        <path d="M12 116H467" stroke="#aac4af" stroke-width="2"/>
+        <path d="M2 183H479" stroke="#f7d89a" stroke-width="8"/>
+        <path d="M3 201H477M4 135H477" stroke="#e0b053" stroke-width="2"/>
+        <path d="M19 143V199M463 143V199" stroke="#93ad83"/>
+      </g>
+      <use xlink:href="#pane" x="43" y="157"/><use xlink:href="#pane" x="99" y="157"/>
+      <use xlink:href="#pane" x="155" y="157"/><use xlink:href="#pane" x="211" y="157"/>
+      <use xlink:href="#pane" x="267" y="157"/><use xlink:href="#pane" x="440" y="157"/>
+      <path d="M319 113v88m65 -88v88M91 115v12m69 -12v12m99 -12v12m153 -12v12" stroke="#1b4545" stroke-width="3"/>
+    </g>
+    <g id="lamp">
+      <path d="M-12 0H12L9 -10H6L4 -57H-4L-6 -10H-9Z" fill="#1e5049" stroke="#193b39" stroke-width="2"/>
+      <path d="M-8 -11H8M-5 -46H5" stroke="#eaba66" stroke-width="4"/>
+      <path d="M-10 -54L-13 -78H13L9 -54Z" fill="#ffe5a0" stroke="#133f41" stroke-width="3"/>
+      <path d="M-3 -75L-1 -57M5 -75L3 -57" stroke="#895432" stroke-width="2"/>
+      <path d="M-17 -78L0 -92L17 -78Z" fill="#347260" stroke="#1a4040" stroke-width="3"/>
+      <circle cy="-92" r="4" fill="#daaa52"/>
+    </g>
+    <g id="bench">
+      <ellipse cy="7" rx="47" ry="8" fill="#986939" opacity=".5"/>
+      <path d="M-34 -4V12M34 -4V12" stroke="#234943" stroke-width="7"/>
+      <g fill="#bd6e36" stroke="#79502d" stroke-width="2.4">
+        <path d="M-41 -22H41V-14H-41Z"/><path d="M-41 -12H41V-5H-41Z"/><path d="M-43 2L-40 -5H40L43 2V6H-43Z"/>
+      </g>
+      <path d="M-31 -25V0M31 -25V0" stroke="#244d43" stroke-width="4"/>
+      <path d="M-37 -21h74m-77 22h80" stroke="#f4bf79" stroke-width="2"/>
+    </g>
+    <g id="flowerPot">
+      <path d="M-16 -23H16L11 0H-11Z" fill="#ba4e32" stroke="#73442b" stroke-width="2.5"/>
+      <path d="M-17 -17H17" stroke="#f1c170" stroke-width="3"/>
+      <path d="M-4 -22Q-28 -29 -26 -44Q-10 -45 -3 -31Q-19 -48 -4 -58Q6 -57 5 -35Q14 -55 23 -43Q28 -31 9 -22Z" fill="#52743d"/>
+      <use xlink:href="#bloom" transform="translate(-13 -41) scale(.61)" color="#ffe9a1"/>
+      <use xlink:href="#bloom" transform="translate(3 -47) scale(.53)" color="#f0793b"/>
+      <use xlink:href="#bloom" transform="translate(11 -35) scale(.46)" color="#fff4cc"/>
+    </g>
+    <g id="pin">
+      <circle r="12" cy="2" fill="#65482f" opacity=".45"/>
+      <circle r="10.6" fill="#ffeab0" stroke="#153c3f" stroke-width="3.2"/>
+      <circle r="5.1" fill="#15474a"/>
+    </g>
+    <g id="redPin">
+      <circle r="14" cy="2" fill="#65482f" opacity=".45"/>
+      <circle r="12" fill="#fff1c6" stroke="#893427" stroke-width="3.4"/>
+      <circle r="6" fill="#ba462c"/>
+    </g>
+    <g id="arrow">
+      <path d="M-13 -12L12 0L-13 12L-9 0Z" fill="#ab321e" stroke="#fff0bd" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <path id="walk" d="M989 448.48L738.2 542.2L915.08 382.35L989 265.05V193.75H1066.22"/>
+    <path id="leaders" d="M175.55 193.75V88M483.77 193.75V88M793.64 193.75V122L755 83M989 193.75V126L950 87M1066.22 193.75V126L1105 87 M989 265.05H1046M1449.35 281.15L1499 319M1109.78 337.21H1177L1205 325 M689.36 360.79H659L627 352M803.54 369.7L752 348V300L728 282M891.65 381.49L856 364V307 M989 451.06H1056M876.14 523.8L932 558M738.2 542.2L684 590V660M1235.84 566.35L1282 599V666M1008.8 780.83H1108"/>
+    <clipPath id="sheet"><rect x="24" y="24" width="1644" height="924" rx="12"/></clipPath>
+  </defs>
+  <svg id="landscape" width="100%" height="100%" viewBox="0 0 1692 972" preserveAspectRatio="xMidYMid meet">
+  <g id="illustration">
+  <!-- 世界图以列车向右为基准。平面坐标（横向，纵深）映射为（989 + 33 × 横向，280 + 28.75 × 纵深）。 -->
+  <rect width="1692" height="972" fill="#103d40"/>
+  <rect x="11" y="11" width="1670" height="950" rx="19" fill="none" stroke="url(#brass)" stroke-width="3"/>
+  <g clip-path="url(#sheet)">
+    <rect x="20" y="20" width="1652" height="937" fill="url(#fields)"/>
+    <rect x="20" y="20" width="1652" height="937" fill="url(#wheat)" opacity=".74"/>
+    <!-- 暮色、山脊与车窗外的田野。 -->
+    <g id="sunset">
+      <rect x="20" y="20" width="1652" height="176" fill="url(#sky)"/>
+      <circle cx="1426" cy="135" r="116" fill="#ffe59e" opacity=".19"/>
+      <circle cx="1426" cy="135" r="91" fill="#ffe3a2"/>
+      <path d="M37 134Q61 105 112 112Q129 87 214 110Q271 70 345 106Q382 85 406 91L489 118L564 93L590 101L690 81L758 122L833 95L909 113L957 95L1013 114L1151 86L1265 135L1350 109L1403 133L1491 109L1557 89Q1609 61 1674 103V187H20Z" fill="#6a9380"/>
+      <path d="M0 129L64 106L129 139L194 118L245 154L333 119L497 145L616 120L746 149L977 121L1134 117L1279 137L1398 111L1456 145L1528 118L1608 133L1697 98V203H0Z" fill="#3f7468"/>
+      <path d="M-23 160Q48 107 164 152L391 125L786 179L1178 148L1453 146Q1593 176 1683 120V208H-23Z" fill="#28585a"/>
+      <path d="M24 176Q134 158 177 185Q640 196 1096 180Q1498 153 1668 167V231H24Z" fill="#bba14f"/>
+      <path d="M24 187Q57 164 116 171M1566 172Q1592 158 1674 168M321 100Q363 86 431 88M84 83H34M1437 83H1531M1538 90H1612" stroke="#f8d291" fill="none" stroke-width="4" opacity=".82" stroke-linecap="round"/>
+      <path d="M1489 48q12 -1 18 10q8 -12 23 -11M1553 70q12 -3 19 6q8 -14 27 -12M1595 44q6 -1 11 5q3 -9 14 -9" stroke="#17464b" stroke-width="3.1" fill="none" stroke-linecap="round"/>
+      <rect x="20" y="209" width="1652" height="37" fill="url(#rail)"/>
+      <path d="M15 232H1679" stroke="#264446" stroke-width="9"/>
+      <path d="M15 229H1679" stroke="#ffe0a0" stroke-width="3"/>
+    </g>
+    <!-- 月台和两座站房之间的石铺小院。 -->
+    <g id="courtyard">
+      <path d="M400 242H1578V450H1455V653H529V450H400Z" fill="#8f623b" opacity=".76"/>
+      <path d="M405 240H1574V443H1454V654H1076L1022 703H921L905 654H523V443H405Z" fill="url(#brick)" stroke="#93693f" stroke-width="4"/>
+      <path d="M404 240H1574M404 444H844M1147 444H1574" stroke="#725335" stroke-width="4"/>
+      <path d="M407 247H960M1016 247H1571" stroke="#c28c2d" stroke-width="9"/>
+      <path d="M408 248H959M1018 248H1574" stroke="#ffdf81" stroke-width="4" stroke-dasharray="17 5"/>
+      <path d="M403 432H830M1160 432H1574" stroke="#967148" stroke-width="10" stroke-dasharray="2 7"/>
+      <path d="M407 441H838M1144 441H1574" stroke="#f8deaa" stroke-width="3"/>
+      <path d="M544 654L542 928H957M1081 928H1445V652" stroke="#7f5334" stroke-width="9" stroke-dasharray="4 32" fill="none"/>
+      <path d="M546 652V928H960M1081 928H1445V652" stroke="#705635" stroke-width="3" fill="none"/>
+      <path d="M543 652V925H958M1081 925H1442V652" stroke="#ffe5a3" stroke-width="1.8" fill="none"/>
+      <path d="M924 643C935 696 912 713 961 769Q1052 832 972 947H1079Q1105 879 1094 817Q1094 785 1036 746Q981 711 1039 643Z" fill="#ae793e"/>
+      <path d="M926 650C937 696 918 715 964 764Q1060 835 978 956H1071Q1100 879 1088 821Q1083 784 1030 749Q972 710 1038 650Z" fill="#f3cf96"/>
+      <path d="M954 660C950 707 935 714 976 754Q1074 838 1004 945M1005 657Q953 705 1013 753Q1122 837 1044 938" stroke="#ce9d5a" stroke-width="7" stroke-dasharray="9 3" fill="none" opacity=".65"/>
+      <g fill="#e1ae6e" stroke="#cc8e54" stroke-width="2">
+        <path d="M962 680L991 674L994 682L963 689ZM956 698L981 696L982 707L955 708ZM961 726L980 719L986 726L962 736ZM983 752L1004 737L1013 746L995 760ZM1032 818L1054 805L1063 812L1043 827ZM1042 846H1062L1066 858H1039ZM1032 879L1056 883L1049 896L1030 889ZM1018 913L1035 917L1031 926L1015 921Z"/>
+      </g>
+      <path d="M432 260V408M1546 260V415" stroke="#dfbd81" stroke-width="7"/>
+      <path d="M548 415H742M1313 414H1482" stroke="#b48b59" stroke-width="3" stroke-dasharray="7 7"/>
+    </g>
+    <g id="meadow">
+      <path d="M37 533Q228 460 466 566T888 735L898 754Q644 705 467 647T26 679Z" fill="#9e963a" opacity=".47"/>
+      <path d="M1056 732Q1265 749 1488 590L1688 425V581Q1413 742 1139 758Z" fill="#a5a04b" opacity=".55"/>
+      <path d="M580 898Q743 900 957 811M1159 897Q1428 856 1598 739M629 920Q839 883 970 811" fill="none" stroke="#ffe297" stroke-width="9" opacity=".4"/>
+      <path d="M1454 531Q1547 494 1669 357V916Q1487 963 1454 949Z" fill="url(#wheat)" opacity=".91"/>
+      <path d="M563 685H927Q897 755 967 797Q1029 828 961 958H552Z M1041 682H1452V907H1115Q1117 820 1081 771Q1039 736 1041 682Z" fill="url(#wheat)"/>
+      <use xlink:href="#tree" transform="translate(1580 578) scale(1.13)"/>
+      <use xlink:href="#tree" transform="translate(1654 529) scale(.8)"/>
+      <use xlink:href="#tree" transform="translate(1498 586) scale(.63)"/>
+      <use xlink:href="#bush" transform="translate(1563 590) scale(1.24)"/>
+      <use xlink:href="#bush" transform="translate(1648 571) scale(.94)"/>
+      <use xlink:href="#bush" transform="translate(1484 634) scale(.76)"/>
+      <use xlink:href="#tree" transform="translate(386 470) scale(.94)"/>
+      <use xlink:href="#tree" transform="translate(304 451) scale(.72)"/>
+      <use xlink:href="#bush" transform="translate(350 464) scale(1.14)"/>
+      <use xlink:href="#bush" transform="translate(72 328) scale(.89)"/>
+      <use xlink:href="#bush" transform="translate(122 335) scale(.73)"/>
+      <use xlink:href="#bush" transform="translate(191 359) scale(.9)"/>
+      <path d="M1096 807v-59" stroke="#80512c" stroke-width="8"/>
+      <path d="M1072 754L1118 749L1129 760L1119 770L1075 773Z" fill="#13615a" stroke="#194745" stroke-width="3"/>
+      <path d="M1080 763l35 -3" stroke="#ffeabc" stroke-width="3" stroke-dasharray="7 3"/>
+    </g>
+    <!-- 两节车共用轴距。七号车的侧门落在站前中线，左行经连接廊可到六号餐车。 -->
+    <g id="carriages">
+      <path d="M92 204H1131" stroke="#1b3435" stroke-width="14"/>
+      <path d="M104 198v17M115 198v17" stroke="#a4673c" stroke-width="8"/>
+      <rect x="601" y="146" width="56" height="58" rx="7" fill="#48433b" stroke="#193939" stroke-width="3"/>
+      <path d="M619 150V197M625 150V197M631 150V197" stroke="#817354" stroke-width="3"/>
+      <use xlink:href="#coach" x="132"/>
+      <use xlink:href="#coach" x="636"/>
+      <rect x="451" y="134" width="65" height="70" rx="3" fill="#26685d" stroke="#174949" stroke-width="3"/>
+      <use xlink:href="#pane" transform="translate(484 157) scale(1.16 1)"/>
+      <path d="M455 183H512" stroke="#f8d78f" stroke-width="7"/>
+      <g class="ink" stroke-width="3">
+        <path d="M958 132H1020V211H958Z" fill="#5f3928"/>
+        <path d="M963 134H1015V202H963Z" fill="#fac66a"/>
+        <path d="M965 139H1013V171H965Z" fill="#fff3c9"/>
+        <path d="M949 135H959V206H949ZM1019 135H1029V206H1019Z" fill="#c68e4c"/>
+        <path d="M962 200H1016V220L1026 253H951L962 220Z" fill="#dfad68"/>
+        <path d="M960 215H1019M957 225H1021M953 237H1024M951 249H1026" stroke="#916039" stroke-width="3"/>
+      </g>
+      <path d="M962 202V136H1016V202M958 221L950 250M1020 221L1028 250" stroke="#ffedaf" stroke-width="3" fill="none"/>
+      <g fill="#f3d48f" stroke="#163f3f" stroke-width="2">
+        <rect x="418" y="144" width="25" height="26" rx="3"/>
+        <rect x="922" y="144" width="25" height="26" rx="3"/>
+      </g>
+      <g text-anchor="middle" font-weight="700" font-size="21">
+        <text x="430" y="164">六</text><text x="934" y="164">七</text>
+      </g>
+      <g stroke="#c58447" fill="#f5d485" stroke-width="1.5">
+        <path d="M257 124H294V131H257ZM338 124H376V131H338ZM758 124H795V131H758ZM844 124H878V131H844Z"/>
+      </g>
+    </g>
+    <!-- 煤水车、驾驶室、连杆、汽包和烟囱。 -->
+    <g id="engineArt">
+      <path d="M1161 165Q1218 136 1269 166V196H1161Z" fill="#1e3534"/>
+      <g class="ink" stroke-width="3">
+        <path d="M1118 195H1563V208H1118Z" fill="#223339"/>
+        <use xlink:href="#bogie" x="1160" y="218"/><use xlink:href="#bogie" x="1233" y="218"/>
+        <path d="M1128 165H1259L1251 202H1133Z" fill="url(#car)"/>
+        <path d="M1131 166Q1130 147 1151 150Q1163 134 1179 145Q1198 127 1209 146Q1222 133 1233 150L1248 166Z" fill="#2a3735"/>
+        <path d="M1129 168H1259M1132 195H1253M1151 171V193M1234 171V193" stroke="#dbac65"/>
+        <path d="M1157 181H1226" stroke="#ffdd91" stroke-width="4" stroke-dasharray="3 7"/>
+        <path d="M1267 121H1356V197H1267Z" fill="url(#car)"/>
+        <path d="M1256 117Q1299 99 1358 112L1368 126H1255Z" fill="url(#slate)"/>
+        <path d="M1267 177H1357" stroke="#eaba70" stroke-width="6"/>
+        <path d="M1278 163V138Q1292 125 1306 138V163ZM1314 163V138Q1329 125 1343 138V163Z" fill="url(#light)"/>
+        <path d="M1292 136V159M1329 136V159" stroke="#965632" stroke-width="2"/>
+        <path d="M1364 148V134Q1364 120 1383 120Q1403 120 1403 134V148ZM1415 148V119Q1415 101 1435 101Q1455 101 1455 119V148Z" fill="url(#brass)"/>
+        <path d="M1481 144L1472 105H1517L1508 144Z" fill="#244947"/>
+        <path d="M1469 102H1520V114H1469Z" fill="#a76b3e"/>
+        <path d="M1349 144Q1351 138 1368 138H1528Q1548 138 1548 166Q1548 192 1528 193H1349Z" fill="url(#boiler)"/>
+        <path d="M1377 138V191M1412 138V191M1453 138V191M1490 138V191M1526 140V188" stroke="#e5b46a" stroke-width="5"/>
+        <path d="M1361 152H1514" stroke="#99b186" stroke-width="3"/>
+        <path d="M1357 170H1531" stroke="#173d39" stroke-width="5"/>
+        <path d="M1529 153H1558V179H1529Z" fill="#8f4e33"/>
+        <ellipse cx="1559" cy="166" rx="7" ry="12" fill="#ffef9f"/>
+        <path d="M1253 190H1561V201H1253Z" fill="#ad432f"/>
+        <path d="M1256 191H1558" stroke="#f6bd65"/>
+        <path d="M1549 200H1565L1586 230H1559Z" fill="#a84331"/>
+        <path d="M1541 207L1555 230H1592M1556 207L1573 228" fill="none" stroke="#184043" stroke-width="5"/>
+      </g>
+      <path d="M1567 160L1666 131V195L1567 172Z" fill="#ffe4a3" opacity=".34"/>
+      <use xlink:href="#rim" transform="translate(1291 216) scale(.8)"/>
+      <use xlink:href="#rim" transform="translate(1344 211) scale(1.07)"/>
+      <use xlink:href="#rim" transform="translate(1400 211) scale(1.07)"/>
+      <use xlink:href="#rim" transform="translate(1456 211) scale(1.07)"/>
+      <use xlink:href="#rim" transform="translate(1517 216) scale(.78)"/>
+      <path d="M1339 216H1451L1500 200" stroke="#283735" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M1339 216H1451L1500 200" stroke="#f3cb85" stroke-width="4.3" stroke-linecap="round" fill="none"/>
+      <g fill="#e1ae65" stroke="#5d4834" stroke-width="2">
+        <circle cx="1339" cy="216" r="5"/><circle cx="1395" cy="216" r="5"/><circle cx="1451" cy="216" r="5"/>
+      </g>
+      <path d="M1485 99C1476 83 1450 107 1438 86C1423 91 1416 72 1409 76Q1401 91 1377 77Q1364 83 1351 69Q1330 75 1319 66Q1307 79 1282 63Q1266 63 1259 48Q1281 38 1304 51Q1318 39 1340 54Q1354 46 1373 57Q1388 43 1407 59Q1433 49 1444 70Q1454 64 1470 81Q1498 78 1503 98Z" fill="#fff4d1" opacity=".88"/>
+      <path d="M1490 92Q1471 75 1455 92M1413 67Q1384 59 1366 68M1326 92H1269" stroke="#fff9dc" stroke-width="3" stroke-linecap="round" fill="none" opacity=".86"/>
+    </g>
+    <g id="platformArt">
+      <use xlink:href="#lamp" transform="translate(449 307) scale(.66)"/>
+      <use xlink:href="#lamp" transform="translate(1191 300) scale(.49)"/>
+      <use xlink:href="#lamp" transform="translate(1399 321) scale(.65)"/>
+      <use xlink:href="#bench" x="566" y="398"/>
+      <use xlink:href="#bench" x="689" y="398"/>
+      <use xlink:href="#bench" x="1270" y="394"/>
+      <path d="M483 424H752M504 285V425M629 285V425M755 285V425" stroke="#315951" stroke-width="4" stroke-opacity=".53"/>
+      <path d="M485 279H758L765 293H478Z" fill="#28736b" stroke="#184341" stroke-width="3"/>
+      <path d="M487 284H752" stroke="#f4c779" stroke-width="3"/>
+      <use xlink:href="#flowerPot" transform="translate(488 413) scale(.77)"/>
+      <use xlink:href="#flowerPot" transform="translate(529 320) scale(.46)"/>
+      <use xlink:href="#flowerPot" transform="translate(1191 416) scale(.72)"/>
+      <use xlink:href="#flowerPot" transform="translate(1364 410) scale(.8)"/>
+      <g class="ink" stroke-width="3">
+        <path d="M1107 306H1067M1071 293V323M1147 293V323" stroke-width="6"/>
+        <path d="M1058 298H1161V323H1058Z" fill="#13504d"/>
+        <path d="M1064 301H1154V319H1064Z" fill="none" stroke="#e5b963" stroke-width="1.5"/>
+        <path d="M1072 310H1080M1138 310H1146" stroke="#fee5a7" stroke-width="2.2"/>
+        <text x="1109" y="316" style="fill:#ffe9ac;stroke:none" text-anchor="middle" font-size="16.5" font-weight="700" letter-spacing="3">归乡</text>
+        <path d="M780 321H805V280H793M781 339L805 321" stroke-width="5" fill="none"/>
+        <circle cx="782" cy="327" r="21.5" fill="url(#brass)"/>
+        <circle cx="782" cy="327" r="17" fill="#fff1cb" stroke-width="2"/>
+        <path d="M782 313V316M771 327H768M793 327H796M782 338V341" stroke-width="2"/>
+        <path d="M781 316L782 327L792 331" fill="none" stroke-width="2.4"/>
+        <g transform="translate(899 349) rotate(-5)">
+          <path d="M-6 -13V-18H6V-13" fill="none"/>
+          <rect x="-22" y="-13" width="44" height="27" rx="4" fill="#985335"/>
+          <path d="M-14 -12V12M13 -12V12" stroke="#ffcc72" stroke-width="3"/>
+          <path d="M-21 -2H21" stroke="#673926" stroke-width="2"/>
+          <rect x="-4" y="-6" width="8" height="8" rx="1" fill="#ffd47f" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(1500 400)">
+          <path d="M-46 -38H50V-17H-46Z" fill="#2e6a5a"/>
+          <path d="M-35 -37V0M38 -36V0" stroke-width="6"/>
+          <path d="M-50 -40H53" stroke="#b37c3e" stroke-width="5"/>
+          <path d="M-33 -28H-5M9 -28H33" stroke="#fbe4ab" stroke-width="2.6"/>
+        </g>
+      </g>
+      <g fill="#28746a" stroke="#153c3b" stroke-width="2">
+        <path d="M933 445L945 444L945 426H929V439Z"/>
+        <path d="M1047 443L1031 439V421H1049V437Z"/>
+      </g>
+    </g>
+    <!-- 候车房在西，花房在东；两屋前的石板通道与月台相连。 -->
+    <g id="hallArt">
+      <path d="M624 639L590 656L856 668L875 631Z M1117 643L1090 662L1360 668L1386 649Z" fill="#795b34" opacity=".44"/>
+      <path d="M578 634H885V651H578Z M1099 635H1377V652H1099Z" fill="#c49159" stroke="#79492e" stroke-width="2.5"/>
+      <path d="M585 641H872M1108 642H1368" stroke="#f4d293" stroke-width="3" stroke-dasharray="14 3"/>
+      <g class="ink" stroke-width="3.5">
+        <path d="M617 551H856V638H617Z" fill="#e1ae6b"/>
+        <path d="M617 614H856V636H617Z" fill="#377467"/>
+        <path d="M638 550V638M832 550V638M693 558V632M781 558V632" stroke="#653e2b" stroke-width="8"/>
+        <path d="M649 574H681V608H649ZM793 574H824V608H793ZM703 568H772V607H703Z" fill="url(#light)"/>
+        <path d="M664 574V607M808 574V607M708 588H769M725 569V606M749 569V606" stroke="#725134" stroke-width="2"/>
+        <path d="M690 607H786V615H690Z" fill="#ac703a"/>
+        <path d="M600 560L633 515H840L874 560Z" fill="url(#roof)" stroke="#783e2d"/>
+        <path d="M625 514H850" stroke="#6b3b29" stroke-width="8"/>
+        <path d="M623 513H848" stroke="#f6af65" stroke-width="3"/>
+        <path d="M599 558H874V569H599Z" fill="#713f2c"/>
+        <path d="M601 561H870" stroke="#e1a359" stroke-width="3"/>
+        <path d="M712 536L740 509L768 536Z" fill="#f3bf74"/>
+        <path d="M707 536L739 505L774 536" fill="none" stroke="#6b3b2b" stroke-width="6"/>
+        <path d="M620 569V582M854 569V582" stroke="#68412a"/>
+        <rect x="611" y="579" width="18" height="22" rx="8" fill="#b63f27"/>
+        <rect x="844" y="579" width="18" height="22" rx="8" fill="#b63f27"/>
+        <path d="M612 589H628M846 589H860" stroke="#ffd679" stroke-width="3"/>
+      </g>
+      <use xlink:href="#flowerPot" transform="translate(605 639) scale(.8)"/>
+      <use xlink:href="#flowerPot" transform="translate(813 642) scale(.59)"/>
+      <use xlink:href="#bush" transform="translate(560 622) scale(.57)"/>
+      <use xlink:href="#bush" transform="translate(575 725) scale(.86)"/>
+      <use xlink:href="#bush" transform="translate(860 709) scale(.55)"/>
+      <use xlink:href="#bush" transform="translate(1381 661) scale(.75)"/>
+      <use xlink:href="#bush" transform="translate(1095 699) scale(.5)"/>
+      <g transform="translate(877 563)" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse rx="25" ry="5" cy="12" cx="4" fill="#905b32" opacity=".59"/>
+        <path d="M-19 10H19M-16 5H16" stroke="#154840" stroke-width="6"/>
+        <path d="M-16 4V-24Q0 -38 16 -24V4Z" fill="#b33c28" stroke="#652f26" stroke-width="2.5"/>
+        <path d="M-20 -21H20M-16 2H16" stroke="#eeb562" stroke-width="4"/>
+        <path d="M-10 -13H10" stroke="#481f1e" stroke-width="5"/>
+        <path d="M-5 -6H4" stroke="#ffda91" stroke-width="4"/>
+      </g>
+      <!-- 花房的玻璃拱顶、陶盆、绿萝和斜纹遮阳篷。 -->
+      <g class="ink" stroke-width="3.4">
+        <path d="M1119 641V557Q1121 497 1235 497Q1351 497 1353 557V641Z" fill="#87bab0"/>
+        <path d="M1126 559Q1131 511 1236 506Q1341 508 1346 559Z" fill="#c9ddbb" stroke="none"/>
+        <path d="M1122 594H1350M1236 499V630M1159 639V552Q1168 511 1202 502M1313 639V552Q1305 511 1272 502M1198 630V554Q1199 513 1221 502M1274 631V554Q1271 516 1251 501" fill="none" stroke="#1b665f" stroke-width="5"/>
+        <path d="M1125 560H1352M1119 640H1350" stroke="#a47639" stroke-width="7"/>
+        <path d="M1136 582L1149 565M1179 584L1190 567M1247 612L1258 599M1325 583L1341 563" stroke="#fff1bc" opacity=".8"/>
+        <path d="M1114 558L1134 533H1337L1358 558Z" fill="#fff1bd"/>
+        <path d="M1122 548H1349" stroke="#278571" stroke-width="21" stroke-dasharray="19 14"/>
+        <path d="M1117 558H1354" stroke="#164e4b" stroke-width="4"/>
+        <path d="M1202 634V588H1270V634" fill="#975e3c"/>
+        <path d="M1191 604H1282V614H1191Z" fill="#eab773"/>
+      </g>
+      <use xlink:href="#flowerPot" transform="translate(1132 629) scale(1.05)"/>
+      <use xlink:href="#flowerPot" transform="translate(1170 634) scale(.68)"/>
+      <use xlink:href="#flowerPot" transform="translate(1307 638) scale(.93)"/>
+      <use xlink:href="#flowerPot" transform="translate(1344 629) scale(1.15)"/>
+      <path d="M1247 593h13q10 6 -4 7m-17 -10h15q2 12 -5 12h-5q-5 -1 -5 -12Z" fill="#fff4cc" stroke="#6c4a31" stroke-width="2"/>
+      <path d="M1245 586q5 -5 0 -9" fill="none" stroke="#fcf5c4" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M884 490Q1004 537 1117 490" stroke="#3b604b" stroke-width="2.6" fill="none"/>
+      <g stroke="#815f36" stroke-width="1.3">
+        <path d="M897 496L908 500L899 516ZM994 514L1007 514L1000 529ZM1086 502L1098 498L1097 516Z" fill="#a54327"/>
+        <path d="M918 503L931 507L922 521ZM965 512L978 513L970 528ZM1057 509L1070 506L1066 523Z" fill="#19726d"/>
+        <path d="M940 508L953 511L945 524ZM1027 513L1040 512L1036 526Z" fill="#fff3c8"/>
+      </g>
+    </g>
+    <g id="grainArt">
+      <use xlink:href="#bush" transform="translate(645 910) scale(1.2)"/>
+      <use xlink:href="#bush" transform="translate(851 920) scale(.97)"/>
+      <use xlink:href="#bush" transform="translate(1593 920) scale(1.26)"/>
+      <use xlink:href="#bush" transform="translate(1159 894) scale(.81)"/>
+      <use xlink:href="#bush" transform="translate(1463 895) scale(.71)"/>
+      <path d="M565 955Q754 898 887 941Q1008 976 1140 927T1424 930T1667 864L1677 968H564Z" fill="#2e5b42"/>
+      <use xlink:href="#ear" color="#f0c05e" transform="translate(555 884) rotate(29) scale(2.56)"/>
+      <use xlink:href="#ear" color="#daa64a" transform="translate(591 888) rotate(47) scale(2.37)"/>
+      <use xlink:href="#ear" color="#ffdb7c" transform="translate(765 876) rotate(-13) scale(2.76)"/>
+      <use xlink:href="#ear" color="#fbcc60" transform="translate(704 863) rotate(15) scale(2.9)"/>
+      <use xlink:href="#ear" color="#855e2c" transform="translate(685 883) rotate(-11) scale(2.65)"/>
+      <use xlink:href="#ear" color="#ffe089" transform="translate(1357 868) rotate(18) scale(2.87)"/>
+      <use xlink:href="#ear" color="#b7742d" transform="translate(1322 907) rotate(-29) scale(2.3)"/>
+      <use xlink:href="#ear" color="#ffdf83" transform="translate(1634 803) rotate(-30) scale(3.21)"/>
+      <use xlink:href="#ear" color="#e5b046" transform="translate(1595 824) rotate(-40) scale(3.8)"/>
+      <use xlink:href="#ear" color="#ffdf83" transform="translate(1516 853) rotate(-29) scale(2.75)"/>
+      <use xlink:href="#bloom" color="#fff4c2" transform="translate(673 904) scale(1.04)"/>
+      <use xlink:href="#bloom" color="#f37039" transform="translate(817 878) scale(.78)"/>
+      <use xlink:href="#bloom" color="#fff4c2" transform="translate(633 751) scale(.55)"/>
+      <use xlink:href="#bloom" color="#fff4c2" transform="translate(1384 914) scale(.9)"/>
+      <use xlink:href="#bloom" color="#fff4c2" transform="translate(1176 842) scale(.59)"/>
+      <use xlink:href="#bloom" color="#dc6138" transform="translate(1436 897) scale(1.17)"/>
+      <use xlink:href="#bloom" color="#e85d30" transform="translate(1625 865) scale(1.53)"/>
+      <use xlink:href="#bloom" color="#fff4c2" transform="translate(1534 822) scale(.63)"/>
+    </g>
+    <rect x="20" y="20" width="1652" height="932" fill="url(#grain)" opacity=".37"/>
+    <!-- 朱色线依次经过站前、窗口、车门及七号车内过道。 -->
+    <g id="onFoot" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#walk" stroke="#fff1ce" stroke-width="11.5"/>
+      <use xlink:href="#walk" stroke="#aa3724" stroke-width="6.5"/>
+      <use xlink:href="#arrow" transform="translate(902 481) rotate(159.5) scale(1.11)"/>
+      <use xlink:href="#arrow" transform="translate(801 519) rotate(159.5) scale(1.11)"/>
+      <use xlink:href="#arrow" transform="translate(820 468) rotate(-42.12) scale(1.11)"/>
+      <use xlink:href="#arrow" transform="translate(955 319) rotate(-57.8) scale(1.11)"/>
+      <use xlink:href="#arrow" transform="translate(989 227) rotate(-90)"/>
+      <use xlink:href="#arrow" transform="translate(1031 193.75)"/>
+    </g>
+    <!-- 标牌引线只指向游戏导览的停步位置。 -->
+    <g id="callouts" class="link">
+      <use xlink:href="#leaders" stroke-width="6.4"/>
+      <use xlink:href="#leaders" stroke="#fff0bd" stroke-width="2.4"/>
+    </g>
+    <g id="stop-tail" class="place top">
+      <use xlink:href="#pin" x="175.55" y="193.75"/>
+      <g transform="translate(184 68)">
+        <path class="shade" transform="translate(1 4)" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <path class="badge" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <text y="10">最后一扇窗</text>
+      </g>
+    </g>
+    <g id="stop-diner" class="place top">
+      <use xlink:href="#pin" x="483.77" y="193.75"/>
+      <g transform="translate(483 68)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">六号餐车</text>
+      </g>
+    </g>
+    <g id="stop-bag" class="place top">
+      <use xlink:href="#pin" x="793.64" y="193.75"/>
+      <g transform="translate(724 68)">
+        <path class="shade" transform="translate(1 4)" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <path class="badge" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <text y="10">七号行李架</text>
+      </g>
+    </g>
+    <g id="stop-aisle" class="place top">
+      <use xlink:href="#pin" x="989" y="193.75"/>
+      <g transform="translate(925 68)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">七号车厢</text>
+      </g>
+    </g>
+    <g id="stop-seat" class="place main">
+      <use xlink:href="#redPin" x="1066.22" y="193.75"/>
+      <g transform="translate(1131 68)">
+        <path class="shade" transform="translate(1 4)" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <path class="badge" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <text y="10">靠窗的座位</text>
+      </g>
+    </g>
+    <g id="stop-board" class="place main">
+      <use xlink:href="#redPin" x="989" y="265.05"/>
+      <g transform="translate(1091 266)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">七号车门</text>
+      </g>
+    </g>
+    <g id="stop-engine" class="place">
+      <use xlink:href="#pin" x="1449.35" y="281.15"/>
+      <g transform="translate(1516 323)">
+        <path class="shade" transform="translate(1 4)" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <path class="badge" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <text y="10">火车头</text>
+      </g>
+    </g>
+    <g id="stop-sign" class="place">
+      <use xlink:href="#pin" x="1109.78" y="337.21"/>
+      <g transform="translate(1282 325)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">归乡站牌</text>
+      </g>
+    </g>
+    <g id="stop-bench" class="place">
+      <use xlink:href="#pin" x="689.36" y="360.79"/>
+      <g transform="translate(585 352)">
+        <path class="shade" transform="translate(1 4)" d="M-42 -24H42L50 -16V16L42 24H-42L-50 16V-16Z"/>
+        <path class="badge" d="M-42 -24H42L50 -16V16L42 24H-42L-50 16V-16Z"/>
+        <text y="10">木椅</text>
+      </g>
+    </g>
+    <g id="stop-clock" class="place">
+      <use xlink:href="#pin" x="803.54" y="369.7"/>
+      <g transform="translate(646 287)">
+        <path class="shade" transform="translate(1 4)" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <path class="badge" d="M-87 -24H87L95 -16V16L87 24H-87L-95 16V-16Z"/>
+        <text y="10">慢一分的钟</text>
+      </g>
+    </g>
+    <g id="stop-case" class="place">
+      <use xlink:href="#pin" x="891.65" y="381.49"/>
+      <g transform="translate(874 289)">
+        <path class="shade" transform="translate(1 4)" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <path class="badge" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <text y="10">旧皮箱</text>
+      </g>
+    </g>
+    <g id="stop-gate" class="place main">
+      <use xlink:href="#redPin" x="989" y="451.06"/>
+      <g transform="translate(1100 450)">
+        <path class="shade" transform="translate(1 4)" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <path class="badge" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <text y="10">出站口</text>
+      </g>
+    </g>
+    <g id="stop-mail" class="place">
+      <use xlink:href="#pin" x="876.14" y="523.8"/>
+      <g transform="translate(984 564)">
+        <path class="shade" transform="translate(1 4)" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <path class="badge" d="M-57 -24H57L65 -16V16L57 24H-57L-65 16V-16Z"/>
+        <text y="10">红邮筒</text>
+      </g>
+    </g>
+    <g id="stop-ticket" class="place main">
+      <use xlink:href="#redPin" x="738.2" y="542.2"/>
+      <g transform="translate(708 674)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">检票窗口</text>
+      </g>
+    </g>
+    <g id="stop-tea" class="place">
+      <use xlink:href="#pin" x="1235.84" y="566.35"/>
+      <g transform="translate(1234 679)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">花房茶铺</text>
+      </g>
+    </g>
+    <g id="stop-wheat" class="place">
+      <use xlink:href="#pin" x="1008.8" y="780.83"/>
+      <g transform="translate(1181 781)">
+        <path class="shade" transform="translate(1 4)" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <path class="badge" d="M-72 -24H72L80 -16V16L72 24H-72L-80 16V-16Z"/>
+        <text y="10">麦田小径</text>
+      </g>
+    </g>
+    <!-- 票根里只印方向与操作，留给旅人的见闻由本人收集。 -->
+    <g id="itinerary" transform="translate(54 330)">
+      <path d="M15 0H451L466 15V385Q439 401 466 418V571L450 588H15L0 571V418Q27 401 0 385V15Z" fill="#604323" transform="translate(6 10)" opacity=".37"/>
+      <path d="M15 0H451L466 15V385Q439 401 466 418V571L450 588H15L0 571V418Q27 401 0 385V15Z" fill="url(#stub)" stroke="#ffdfa1" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M27 12H439Q441 25 454 26V379Q427 401 454 423V561Q442 562 440 576H26Q25 563 12 561V423Q39 401 12 379V26Q25 25 27 12Z" stroke="url(#brass)" stroke-width="2" fill="none"/>
+      <path d="M42 54H93M372 54H424M43 198H206L226 192L241 192L261 198H423" stroke="#eac278" fill="none" stroke-width="2.4"/>
+      <path d="M59 49L72 54L59 59L46 54ZM406 49L420 54L406 59L395 54ZM233 187L245 194L233 201L221 194Z" fill="#e2b569"/>
+      <text x="233" y="61" fill="#f3ce88" style="fill:#f3ce88" font-weight="550" text-anchor="middle" font-size="24" letter-spacing="2">孤魂岛 · 第七次潮汐</text>
+      <text x="239" y="134" font-size="63" class="song" text-anchor="middle" font-weight="800" letter-spacing="5" style="fill:#fff0c3">归乡站导览</text>
+      <text x="233" y="174" text-anchor="middle" font-size="24" font-weight="600" letter-spacing="3" style="fill:#f1ce85">第七号月台 · 十六处见闻</text>
+      <g fill="#d75436" stroke="#ffe8b7" stroke-width="2.1" stroke-linejoin="round">
+        <path d="M35 236H54V227L69 239L54 251V242H35Z" transform="rotate(143 52 239)" />
+        <path d="M35 292H54V283L69 295L54 307V298H35Z" transform="rotate(-65 52 295)" />
+        <path d="M35 348H54V339L69 351L54 363V354H35Z" />
+      </g>
+      <text x="84" y="248" class="intro">站在出站口，往左后方检票。</text>
+      <text x="84" y="304" class="intro">折回月台，从七号车门上车。</text>
+      <text x="84" y="360" class="intro">进门右转找座，左转去餐车。</text>
+      <path d="M27 401H439" stroke="#f7d489" stroke-width="2" stroke-dasharray="6 6"/>
+      <g transform="translate(34 426)">
+        <g fill="#f1d59a">
+          <rect x="0" width="34" height="33" rx="6"/><rect x="102" width="34" height="33" rx="6"/><rect x="204" width="34" height="33" rx="6"/><rect x="306" width="34" height="33" rx="6"/>
+        </g>
+        <text class="key" x="17" y="25">M</text><text class="key" x="119" y="25">T</text><text class="key" x="221" y="25">F</text><text class="key" x="323" y="25">J</text>
+        <text class="intro" x="41" y="26" style="font-size:25px">导览</text><text class="intro" x="143" y="26" style="font-size:25px">引路</text><text class="intro" x="245" y="26" style="font-size:25px">互动</text><text class="intro" x="347" y="26" style="font-size:25px">车票</text>
+      </g>
+      <text class="note" text-anchor="middle" x="233" y="506">轻点左上列车图标，选地点前进。</text>
+      <text class="note" text-anchor="middle" x="233" y="546">集齐见闻，在车票上看纪念章。</text>
+    </g>
+    <!-- 手盖的日期戳与黄铜四角。 -->
+    <g id="postmark" transform="translate(1466 767) rotate(-13)" opacity=".89">
+      <g fill="none" stroke="#8d3528" stroke-linecap="round">
+        <circle r="74" stroke-width="4"/><circle r="66.7" stroke-width="2"/>
+        <path d="M-50 -19H50M-50 24H50" stroke-width="2.3"/>
+        <path d="M-24 -30Q-18 -37 0 -33Q18 -29 25 -37M-15 -41Q-5 -44 2 -41T17 -43" stroke-width="3.3"/>
+      </g>
+      <text font-weight="800" font-size="35" class="song" text-anchor="middle" y="14" style="fill:#8d3528">归乡</text>
+      <text font-weight="700" font-size="19" text-anchor="middle" y="47" style="fill:#8d3528">六月初七</text>
+      <path d="M-54 -6l6 8l-6 7l-6 -7ZM54 -6l6 8l-6 7l-6 -7Z" fill="#8d3528"/>
+    </g>
+  </g>
+  <rect x="23" y="23" width="1646" height="926" rx="12" fill="none" stroke="#ebc073" stroke-width="4"/>
+  <g fill="#f4d18c" stroke="#8f6237" stroke-width="1.8">
+    <circle cx="23" cy="23" r="6"/><circle cx="1669" cy="23" r="6"/>
+    <circle cx="23" cy="949" r="6"/><circle cx="1669" cy="949" r="6"/>
+  </g>
+  </g>
+  </svg>
+  <!-- 窄屏额外给出大字换乘说明和游戏中的见闻次序。横屏恢复整幅手绘图。 -->
+  <svg id="portrait" x="0" y="0" width="100%" height="100%" viewBox="0 0 800 1600" display="none" preserveAspectRatio="xMidYMid meet">
+    <rect x="10" y="10" width="780" height="1580" rx="19" fill="url(#stub)" stroke="#d7a564" stroke-width="3"/>
+    <path d="M37 106H178M622 106H763" stroke="#dcaf6d" stroke-width="3"/>
+    <use xlink:href="#ear" color="#eac77f" transform="translate(143 65) rotate(-35) scale(1.1)"/>
+    <use xlink:href="#ear" color="#eac77f" transform="translate(657 65) rotate(35) scale(-1.1 1.1)"/>
+    <text class="song" x="405" y="78" text-anchor="middle" font-weight="800" font-size="66" letter-spacing="8" style="fill:#fff0c8">归乡站导览</text>
+    <text x="400" y="123" text-anchor="middle" font-weight="600" font-size="30" letter-spacing="2" style="fill:#e2c47e">第七号月台 · 十六处见闻</text>
+    <use xlink:href="#illustration" transform="translate(17 137) scale(.4527)"/>
+    <g id="tripSlip" transform="translate(33 600)">
+      <path d="M14 0H720L734 14V246L720 260H14L0 246V14Z" fill="#ffebbc" stroke="#dfad62" stroke-width="3"/>
+      <path d="M22 11H712L723 22V238L712 249H22L11 238V22Z" fill="none" stroke="#bc864c" stroke-width="2"/>
+      <text x="38" y="58" font-size="37" font-weight="750">从出站口到座位</text>
+      <text x="701" y="57" text-anchor="end" font-size="29" font-weight="600" style="fill:#8a3c28">横屏可看大图</text>
+      <path d="M38 77H698" stroke="#ba8f56" stroke-dasharray="7 6" stroke-width="2"/>
+      <g font-size="34" font-weight="600">
+        <use xlink:href="#arrow" transform="translate(56 114) rotate(144) scale(1.45)"/>
+        <text x="96" y="126">面向列车，检票窗口在左后方。</text>
+        <use xlink:href="#arrow" transform="translate(56 162) rotate(-60) scale(1.45)"/>
+        <text x="96" y="174">折回月台，从七号车门上车。</text>
+        <use xlink:href="#arrow" transform="translate(56 210) scale(1.45)"/>
+        <text x="96" y="222">进门右转找座位，左转去餐车。</text>
+      </g>
+    </g>
+    <g id="checklist">
+      <path d="M400 897V1434" fill="none" stroke="#dcb067" stroke-width="2.4" stroke-dasharray="7 7"/>
+      <g fill="#e1bb74">
+        <path d="M46 884H346L367 905V934H46Z"/>
+        <path d="M434 884H734L755 905V934H434Z"/>
+      </g>
+      <g font-size="34" font-weight="750" text-anchor="middle" letter-spacing="3">
+        <text x="207" y="921">车站内外</text>
+        <text x="595" y="921">归乡号</text>
+      </g>
+      <g class="tallNames" font-size="35" font-weight="600" letter-spacing="2">
+        <use xlink:href="#redPin" x="82" y="973"/><text x="117" y="985">出站口</text>
+        <use xlink:href="#pin" x="82" y="1026"/><text x="117" y="1038">归乡站牌</text>
+        <use xlink:href="#pin" x="82" y="1079"/><text x="117" y="1091">慢一分的钟</text>
+        <use xlink:href="#pin" x="82" y="1132"/><text x="117" y="1144">木椅</text>
+        <use xlink:href="#pin" x="82" y="1185"/><text x="117" y="1197">旧皮箱</text>
+        <use xlink:href="#redPin" x="82" y="1238"/><text x="117" y="1250">检票窗口</text>
+        <use xlink:href="#pin" x="82" y="1291"/><text x="117" y="1303">花房茶铺</text>
+        <use xlink:href="#pin" x="82" y="1344"/><text x="117" y="1356">红邮筒</text>
+        <use xlink:href="#pin" x="82" y="1397"/><text x="117" y="1409">麦田小径</text>
+        <use xlink:href="#redPin" x="470" y="973"/><text x="505" y="985">七号车门</text>
+        <use xlink:href="#pin" x="470" y="1026"/><text x="505" y="1038">火车头</text>
+        <use xlink:href="#pin" x="470" y="1079"/><text x="505" y="1091">七号车厢</text>
+        <use xlink:href="#redPin" x="470" y="1132"/><text x="505" y="1144">靠窗的座位</text>
+        <use xlink:href="#pin" x="470" y="1185"/><text x="505" y="1197">七号行李架</text>
+        <use xlink:href="#pin" x="470" y="1238"/><text x="505" y="1250">六号餐车</text>
+        <use xlink:href="#pin" x="470" y="1291"/><text x="505" y="1303">最后一扇窗</text>
+      </g>
+      <path d="M447 1328H738" stroke="#cda15c" stroke-width="2.2"/>
+      <g text-anchor="middle" font-size="28">
+        <text x="597" y="1374" style="fill:#e9c986">集齐十六处见闻</text>
+        <text x="597" y="1416" style="fill:#e9c986">在车票上看纪念章</text>
+      </g>
+    </g>
+    <path d="M36 1450H764" stroke="#e5be7d" stroke-width="2"/>
+    <g transform="translate(48 1477)">
+      <g fill="#f3ce88">
+        <rect width="47" height="44" rx="6"/><rect x="183" width="47" height="44" rx="6"/>
+        <rect x="366" width="47" height="44" rx="6"/><rect x="549" width="47" height="44" rx="6"/>
+      </g>
+      <g font-weight="bold" font-size="33" text-anchor="middle">
+        <text x="24" y="34">M</text><text x="207" y="34">T</text><text x="390" y="34">F</text><text x="573" y="34">J</text>
+      </g>
+      <g class="tallNames" font-size="33" font-weight="600">
+        <text x="62" y="34">导览</text><text x="245" y="34">引路</text>
+        <text x="428" y="34">互动</text><text x="611" y="34">车票</text>
+      </g>
+    </g>
+    <text x="400" y="1564" text-anchor="middle" font-size="28" style="fill:#f4e3b8">触屏轻点左上角的列车图标，选好地点后向前推摇杆。</text>
+  </svg>
+</svg>

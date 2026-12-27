@@ -1,0 +1,177 @@
+.title-foot .backup-link {
+  pointer-events: auto;
+  font-size: inherit;
+  color: #fff4da;
+  letter-spacing: 0.065em;
+  gap: 0.32em;
+  min-height: 38px;
+  text-shadow: 0 2px 6px #041422;
+}
+.title-foot .backup-link .icon {
+  margin: 0;
+  width: 17px;
+}
+.title-foot .backup-link .icon:last-child {
+  width: 13px;
+}
+.title-foot .backup-link:hover,
+.save-note:hover {
+  color: var(--gold);
+}
+.save-note {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.save-note .icon:last-child {
+  width: 14px;
+  margin: 0;
+}
+.backups {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  width: min(960px, 100%);
+  margin: clamp(7px, 5vh, 77px) auto 0;
+  gap: clamp(32px, 5.1vw, 76px);
+}
+.backups aside {
+  padding-left: clamp(32px, 4.5vw, 63px);
+  border-left: 1px solid #cfe7d532;
+  min-width: 0;
+}
+.backups p {
+  margin: 9px 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.backups .overline {
+  margin-bottom: 20px;
+}
+.backups h3 {
+  margin: 16px 0 6px;
+  color: var(--text);
+  font-size: clamp(30px, 3vw, 55px);
+}
+.trip-summary {
+  color: #c6dddc;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+.backups dl {
+  margin: 24px 0 23px;
+  padding: 17px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid #bad7ce45;
+}
+.backups dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 7px;
+  align-items: center;
+}
+.backups dl div + div {
+  border-left: 1px solid #bad7ce45;
+}
+.backups dt {
+  color: #bdd8da;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+}
+.backups dd {
+  margin: 0;
+  font:
+    500 34px/1.1 'Baskerville',
+    serif;
+  color: #ffdd9e;
+}
+.save-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 27px;
+}
+.save-actions .icon {
+  height: 20px;
+  width: 20px;
+}
+.prior {
+  margin-top: 23px;
+  border-top: 1px solid #bad7ce45;
+}
+.prior h4 {
+  color: var(--gold);
+}
+.restore-old {
+  letter-spacing: 0.07em;
+  color: #a6e2d9;
+  min-height: 38px;
+}
+.backups .tip:not(:empty) {
+  color: #ffe29e;
+  margin: 15px 0 0;
+}
+@media (max-width: 900px), (max-height: 580px) {
+  .backups {
+    gap: 26px;
+    margin-top: 0;
+  }
+  .backups .overline {
+    margin-bottom: 14px;
+  }
+  .backups .option {
+    padding: 9px 13px;
+  }
+  .backups p,
+  .trip-summary {
+    font-size: 13px;
+  }
+  .backups dl {
+    margin: 15px 0;
+    padding: 13px 0;
+  }
+  .backups aside {
+    padding-left: 24px;
+  }
+}
+@media (max-width: 680px) {
+  .backups {
+    display: block;
+  }
+  .backups aside {
+    border: 0;
+    border-top: 1px solid #bad7ce45;
+    margin-top: 23px;
+    padding: 25px 0 0;
+  }
+  .saves header h2 {
+    display: flex !important;
+  }
+  .backups .option {
+    min-width: 40%;
+    min-height: 42px;
+  }
+  .title-foot {
+    justify-content: space-between;
+  }
+  .title-foot .backup-link {
+    letter-spacing: 0;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .title-foot .backup-link .icon:last-child {
+    display: none;
+  }
+}
+@media (max-width: 356px) {
+  .title-foot {
+    letter-spacing: 0;
+    font-size: 10px;
+    left: 11px;
+    right: 11px;
+  }
+  .title-foot .backup-link .icon {
+    display: none;
+  }
+}

@@ -1,0 +1,786 @@
+/* 双反取景。所有按钮留在 WebGL 画布之外，照片不包含界面。 */
+.viewfinder {
+  --margin: clamp(21px, 3.8vw, 95px);
+  --rim: calc(var(--margin) * 0.66);
+  pointer-events: none;
+  touch-action: none;
+  cursor: grab;
+  color: #fcf9eb;
+  text-shadow: 0 1px 5px #0f1822;
+  background: linear-gradient(to bottom, #0a1e2c5e, transparent 17%, transparent 73%, #03142582);
+}
+body[data-pane='camera'] #world {
+  cursor: grab;
+}
+body[data-pane='camera'] #world:active {
+  cursor: grabbing;
+}
+.frame-lines,
+.lens-menu,
+.photo-locus,
+.lens-ring,
+.tripod,
+.focus-point,
+.last-photo,
+.camera-help,
+#gridlines {
+  position: absolute;
+}
+.viewfinder button {
+  pointer-events: auto;
+  color: #fff4db;
+}
+.viewfinder kbd {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  border-color: #fff8db5a;
+  margin-left: 3px;
+}
+.viewfinder.invisible-lens {
+  animation: none;
+  opacity: 0;
+  cursor: none;
+}
+#panels .invisible-lens :is(button, input) {
+  pointer-events: none;
+}
+.frame-lines,
+#gridlines {
+  inset: var(--rim) var(--margin);
+  pointer-events: none;
+}
+.frame-lines i,
+.focus-point i {
+  position: absolute;
+  border: 0 solid currentColor;
+  width: 23px;
+  height: 23px;
+}
+.frame-lines i:nth-child(1),
+.focus-point i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.frame-lines i:nth-child(2),
+.focus-point i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+.frame-lines i:nth-child(3),
+.focus-point i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+.frame-lines i:nth-child(4),
+.focus-point i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+#gridlines {
+  border: 1px solid #fff9e854;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 33.25%,
+      #fff5cd73 33.28% 33.34%,
+      transparent 33.36% 66.61%,
+      #fff5cd73 66.63% 66.71%,
+      transparent 66.73%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 33.24%,
+      #fff5cd73 33.28% 33.36%,
+      transparent 33.4% 66.6%,
+      #fff5cd73 66.63% 66.75%,
+      transparent 66.76%
+    );
+}
+.photo-locus {
+  left: calc(var(--margin) + 32px);
+  top: calc(var(--rim) + 12px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  background: #09253988;
+  border-radius: 4px;
+}
+.photo-locus b {
+  font: 500 13px var(--sans);
+  letter-spacing: 0.05em;
+}
+.photo-locus.still::before {
+  content: '定格';
+  padding-left: 2px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lens-menu,
+.tripod {
+  display: flex;
+  gap: 10px;
+}
+.lens-menu {
+  right: calc(var(--margin) + 28px);
+  top: calc(var(--rim) + 12px);
+}
+.lens-menu button,
+.tripod button,
+.focal-length,
+.modes {
+  box-shadow: 0 4px 16px #0c193630;
+  backdrop-filter: blur(8px);
+  border: 1px solid #fffbdb50;
+  background: #061b29b8;
+  border-radius: 23px;
+}
+.lens-menu button,
+.tripod button {
+  gap: 7px;
+  min-height: 39px;
+  padding: 7px 14px;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  font-size: 14px;
+}
+.lens-menu button.active,
+.tripod button.active,
+.lens-menu button:hover,
+.tripod button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.focus-point {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(52px, 6.35vw, 128px);
+  aspect-ratio: 1;
+  color: #fffbefab;
+  transition: opacity 0.24s;
+  pointer-events: none;
+}
+.focus-point i {
+  width: 12px;
+  height: 12px;
+  filter: drop-shadow(0 1px 3px #153044a4);
+}
+.focus-point.found {
+  color: #ffe28d;
+}
+.focus-point span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 13px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  letter-spacing: 0.09em;
+  border-radius: 16px;
+  background: #0a2335bc;
+  color: #ffe9ad;
+  font-size: 14px;
+  padding: 5px 13px;
+}
+.focus-point span:empty {
+  display: none;
+}
+.lens-ring {
+  left: 50%;
+  bottom: calc(4.4vh + var(--rim));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(17px, 2.4vw, 47px);
+}
+.lens-ring .shutter {
+  position: relative;
+  width: clamp(66px, 6.7vw, 98px);
+  aspect-ratio: 1;
+  border: 2px solid #fffbef;
+  border-radius: 50%;
+  box-shadow: 0 3px 21px #02131c5c;
+  background: #112c3d56;
+}
+.shutter i {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fffcea;
+  box-shadow: inset 0 -7px 9px #cead715e;
+  transition: transform 0.19s;
+}
+.shutter:active i,
+.shutter:hover i {
+  transform: scale(0.88);
+}
+.shutter kbd {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  background: #0f3042;
+  color: var(--gold);
+}
+.focal-length,
+.modes {
+  width: clamp(142px, 13.3vw, 203px);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 8px;
+  pointer-events: auto;
+}
+.focal-length input {
+  height: 30px;
+  flex: 1;
+  min-width: 12px;
+  accent-color: #ffde9e;
+  cursor: pointer;
+}
+.focal-length button {
+  font-size: 22px;
+  width: 32px;
+}
+.modes {
+  padding: 4px;
+}
+.pose-btn {
+  flex: 1;
+  height: 100%;
+  font-size: 15px;
+  letter-spacing: 0.095em;
+}
+.pose-btn.active {
+  background: #ffefce;
+  border-radius: 24px;
+  color: #213e4d;
+}
+.tripod {
+  left: calc(var(--margin) + 32px);
+  bottom: calc(var(--rim) + 24px);
+  flex-direction: column;
+  align-items: flex-start;
+}
+.camera-help {
+  left: 50%;
+  bottom: calc(var(--rim) * 0.67);
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.105em;
+  text-align: center;
+  white-space: nowrap;
+}
+.last-photo {
+  right: calc(var(--margin) + 26px);
+  bottom: calc(var(--rim) + 24px);
+  flex-direction: column;
+  width: clamp(140px, 14vw, 208px);
+  gap: 8px;
+  animation: open 0.4s ease both;
+}
+.last-photo img {
+  width: 95%;
+  box-shadow: 0 4px 14px #06182877;
+  border: 4px solid #fffbeb;
+  max-height: 17vh;
+  object-fit: contain;
+  background: #fff3dd;
+}
+.last-photo span {
+  font-size: 14px;
+  font-weight: 600;
+  background: #0f253eab;
+  line-height: 1.55;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+#shutter-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff5d5;
+  opacity: 0;
+}
+#shutter-flash.snap {
+  animation: expose 0.33s ease-out;
+}
+@keyframes expose {
+  0% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.reduced #shutter-flash {
+  display: none;
+}
+/* 照片与绘本使用同样的翻页和大图手势。 */
+.album .folio-body {
+  padding-top: 2.5vh;
+}
+.shelf-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45vh;
+  height: 100%;
+}
+.shelves,
+.film-actions,
+.collection-intro,
+.observations {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+}
+.shelves {
+  border-bottom: 1px solid #c8a05c4f;
+  padding-bottom: 1.51vh;
+  flex: none;
+}
+.shelf,
+.new-frame {
+  font-size: 15px;
+  letter-spacing: 0.07em;
+  padding: 0.57em 1.18em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  color: #dde7e7;
+}
+.shelf.active {
+  border: 1px solid #eed59665;
+  color: #ffe6ad;
+  background: #ffe69a12;
+}
+.new-frame {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 11px;
+  color: #ffe8b9;
+}
+.new-frame kbd {
+  font-size: 11px;
+}
+.film-body {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  touch-action: pan-y;
+  scrollbar-color: #b9b89d8a transparent;
+  scrollbar-width: thin;
+}
+.album .plate-image,
+.album .plate-missing {
+  width: min(100%, 85vh);
+}
+.album .photo-image {
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  aspect-ratio: auto;
+}
+.album .photo-image img {
+  width: auto;
+  height: auto;
+  max-height: 57vh;
+  max-width: 100%;
+  border: 5px solid #f3ead4;
+  box-shadow: 0 12px 33px #030e1c75;
+}
+.observations {
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 52px;
+  margin: 2.4vh 0;
+  color: #d9eedc;
+  font-size: 14px;
+}
+.observations b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #143d50b3;
+  border: 1px solid #b7c8c545;
+  padding: 0.45em 1em;
+  color: var(--gold);
+}
+.film-actions {
+  gap: 20px;
+  margin-bottom: 4vh;
+}
+.film-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.download {
+  padding: 9px 16px;
+  color: #102334;
+  background: #fbe2a9;
+  border-radius: 2px;
+}
+.download:hover {
+  background: #fff2cd;
+  color: #273d4c !important;
+}
+.erase {
+  color: #e0c1b6;
+}
+.local-warning {
+  font-size: 14px;
+  margin-bottom: 1em;
+  color: #ffdb97;
+}
+.exposures button {
+  flex: 0 1 19%;
+}
+.exposures img {
+  object-fit: cover;
+}
+.blank-album {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  text-align: center;
+}
+.blank-album > .icon {
+  height: 57px;
+  width: 57px;
+  stroke-width: 1;
+  color: var(--gold);
+}
+.blank-album h3 {
+  font-size: clamp(26px, 3.2vw, 45px);
+  letter-spacing: 0.07em;
+}
+.blank-album p {
+  max-width: 38em;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1.91;
+}
+.collection-intro {
+  padding: 0.8em 0;
+  justify-content: space-between;
+}
+.collection-intro p {
+  font-size: 15px;
+  color: #c5dcd9;
+}
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px 15px;
+  padding: 1.7vh 0;
+}
+.plate-stamp {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-top: 1px solid #d5dac53f;
+  background: linear-gradient(100deg, #88abc511, transparent);
+  padding: clamp(13px, 1.52vw, 31px);
+  min-height: 105px;
+}
+.plate-stamp > i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 47px;
+  height: 47px;
+  border: 1px dashed #c5d7d45c;
+  border-radius: 50%;
+  color: #aac9cbba;
+  font: 500 16px var(--serif);
+}
+.plate-stamp.collected > i {
+  border: 2px double #ffc46c;
+  outline: 1px solid #e8ba876e;
+  outline-offset: 3px;
+  color: #ffc974;
+  transform: rotate(-16deg);
+}
+.plate-stamp.collected > i .icon {
+  width: 25px;
+  height: 25px;
+}
+.plate-stamp h4 {
+  margin-bottom: 5px;
+  font: 600 clamp(17px, 1.29vw, 25px) var(--serif);
+  letter-spacing: 0.07em;
+  color: #fff2d6;
+}
+.plate-stamp h4 .icon {
+  margin-left: 7px;
+  font-size: 13px;
+  color: #ffcb73;
+}
+.plate-stamp p {
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.66;
+  color: #cadad9;
+}
+@media (max-width: 1020px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lens-menu span,
+  .lens-menu kbd,
+  .tripod kbd {
+    display: none;
+  }
+  .lens-menu button {
+    padding: 8px 11px;
+  }
+  .lens-menu .icon {
+    font-size: 18px;
+  }
+  .last-photo {
+    width: 123px;
+    right: calc(var(--margin) + 6px);
+    bottom: calc(var(--rim) + 76px);
+  }
+}
+@media (max-height: 620px) {
+  .shelves {
+    padding-bottom: 6px;
+    gap: 10px;
+  }
+  .shelf {
+    font-size: 13px;
+    padding: 4px 14px;
+  }
+  .camera-help,
+  .viewfinder kbd,
+  .new-frame kbd {
+    display: none;
+  }
+  .lens-ring {
+    bottom: calc(var(--rim) + 4px);
+  }
+  .lens-ring .shutter {
+    width: 58px;
+  }
+  .modes,
+  .focal-length {
+    height: 39px;
+    width: 132px;
+  }
+  .tripod {
+    left: calc(var(--margin) + 13px);
+    bottom: calc(var(--rim) + 14px);
+    gap: 5px;
+  }
+  .tripod button {
+    min-height: 32px;
+  }
+  .film-actions {
+    margin-bottom: 8px;
+  }
+  .observations {
+    margin: 8px 0;
+    min-height: 27px;
+  }
+  .album .plate-image,
+  .album .plate-missing {
+    width: min(100%, 80vh);
+  }
+}
+@media (pointer: coarse) {
+  .camera-help,
+  .viewfinder kbd,
+  .new-frame kbd {
+    display: none;
+  }
+}
+@media (max-width: 690px) and (orientation: portrait) {
+  .viewfinder {
+    --margin: 17px;
+    --rim: max(20px, env(safe-area-inset-top));
+  }
+  .photo-locus {
+    left: 29px;
+    top: calc(var(--rim) + 7px);
+    font-size: 13px;
+    gap: 7px;
+    padding: 8px;
+  }
+  .photo-locus .icon,
+  .photo-locus b {
+    display: none;
+  }
+  .lens-menu {
+    right: 24px;
+    gap: 5px;
+    top: calc(var(--rim) + 5px);
+  }
+  .lens-menu button {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+  .lens-menu .icon {
+    font-size: 17px;
+  }
+  .lens-ring {
+    gap: 3vw;
+    bottom: calc(var(--rim) + 18px);
+    width: 95vw;
+  }
+  .lens-ring .shutter {
+    width: 66px;
+    flex: none;
+  }
+  .modes,
+  .focal-length {
+    width: 30vw;
+    height: 37px;
+  }
+  .focal-length {
+    padding: 0 3px;
+  }
+  .pose-btn {
+    font-size: 13px;
+  }
+  .focal-length button {
+    width: 24px;
+    font-size: 15px;
+  }
+  .tripod {
+    left: 24px;
+    bottom: 126px;
+  }
+  .last-photo {
+    right: 24px;
+    width: 105px;
+    bottom: 118px;
+  }
+  .last-photo span {
+    font-size: 12px;
+  }
+  .shelves {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .shelf,
+  .new-frame {
+    font-size: 13px;
+    letter-spacing: 0.015em;
+    padding: 6px;
+  }
+  .new-frame {
+    margin-left: 0;
+    gap: 5px;
+  }
+  .film-body {
+    overflow-y: visible;
+    flex: none;
+  }
+  .shelf-area {
+    height: auto;
+  }
+  .album .plate-image,
+  .album .plate-missing {
+    width: 100%;
+  }
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+  .collection-intro {
+    display: block;
+  }
+  .collection-intro p {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .blank-album {
+    padding: 6vh 0;
+  }
+}
+/* 摄影姿势向上展开，避免遮住取景器正中。 */
+#gesture-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  position: absolute;
+  bottom: calc(100% + 13px);
+  left: 0;
+  padding: 7px;
+  gap: 4px;
+  border: 1px solid #fff4d652;
+  border-radius: 12px;
+  background: #082135ed;
+  box-shadow: 0 6px 21px #0815295c;
+  backdrop-filter: blur(8px);
+}
+#gesture-list .gesture {
+  min-width: 94px;
+  letter-spacing: 0.1em;
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+  white-space: nowrap;
+  box-shadow: none;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 14px;
+}
+#gesture-list .gesture[aria-pressed='true'] {
+  color: #102f47;
+  background: #fee5af;
+}
+#gesture-list .gesture:not([aria-pressed='true']):hover {
+  background: #ffefb821;
+}
+#gesture-list .gesture[aria-pressed='true'] kbd {
+  color: #ffefc3;
+}
+@media (max-width: 1020px) {
+  #gesture-list .gesture {
+    min-width: 66px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #gesture-list {
+    bottom: 0;
+    left: calc(100% + 9px);
+    gap: 3px;
+  }
+  #gesture-list .gesture {
+    min-width: 58px;
+    padding: 6px 11px;
+  }
+}
+@media (max-width: 690px) and (orientation: portrait) {
+  #gesture-list {
+    left: 0;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #gesture-list .gesture {
+    min-width: 62px;
+    padding: 8px 11px;
+  }
+}

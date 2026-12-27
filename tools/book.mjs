@@ -1,0 +1,45 @@
+import { expedition } from './expedition.mjs'
+import assert from 'node:assert/strict'
+const t = await expedition('手记画页')
+const { page, wait, press, visit, shot, cmd, waitMode } = t
+try {
+  await t.start()
+  await press('l')
+  await waitMode('album')
+  await shot('01-空白')
+  assert.equal(await page.locator('.plate-image').count(), 0)
+  await press('Escape')
+  await visit('coconut')
+  await visit('bell')
+  await press('j')
+  await shot('02-手记')
+  await cmd('album')
+  await waitMode('album')
+  await page.waitForFunction(() => document.querySelector('.plate-image img')?.naturalWidth > 0)
+  await shot('03-初画')
+  await press('Enter')
+  assert.equal(await page.locator('.view-original img').count(), 1)
+  await shot('04-大图')
+  await press('Escape')
+  await waitMode('album')
+  await press('ArrowRight')
+  await shot('05-待解锁')
+  assert.equal(await page.locator('.plate-image').count(), 0)
+  await press('Escape')
+  await t.restore('tests/存档/绳栏真相-经过-woman.json')
+  await waitMode('play')
+  await press('l')
+  await press('2')
+  await shot('06-夜行')
+  assert.equal(await page.locator('.plate-image img').getAttribute('alt'), '两步之外')
+  await page.setViewportSize({ width: 862, height: 418 })
+  await shot('07-横屏')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await shot('08-竖屏')
+  assert.deepEqual(t.issues, [])
+} catch (e) {
+  await shot('断点')
+  throw e
+} finally {
+  await t.browser.close()
+}

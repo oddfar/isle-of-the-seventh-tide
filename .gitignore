@@ -1,0 +1,38 @@
+# 本地依赖、构建和验收产物
+node_modules/
+dist/
+临时/
+交付/
+覆盖率/
+coverage/
+.cache/
+.vite/
+playwright-report/
+test-results/
+/孤魂岛.html
+*.log
+*.tsbuildinfo
+*.zip
+
+# 个人设置和认证文件
+.DS_Store
+._*
+.idea/
+.vscode/
+.env
+.env.*
+.npmrc
+*.key
+*.pem
+*.p12
+*.dat
+
+# 制作资料、原稿和本地交接
+/1.ini
+/原始素材/
+/宣传片/
+/实机截图/
+/开发记录/
+/开发交接.md
+/进度.md
+/启程.html

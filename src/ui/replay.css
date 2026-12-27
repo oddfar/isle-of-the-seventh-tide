@@ -1,0 +1,223 @@
+/* 命运档案的回看使用窄边字幕，保留主场景的原始摄像机。 */
+.replay-end {
+  min-height: 37px;
+  font-size: 14px;
+  padding: 8px 18px;
+  margin: 6px 0 15px;
+}
+.fate-right .reel-note {
+  font-size: 13px;
+  color: #a6cecc;
+  line-height: 1.6;
+}
+.settled-tail {
+  flex-wrap: wrap;
+  row-gap: 9px;
+}
+.replay-title,
+.replay-controls,
+.replay-track {
+  position: absolute;
+  font-family: var(--sans);
+  color: #fff3d8;
+  transition: opacity 0.2s;
+}
+.replay-title {
+  left: 4.7vw;
+  top: 8%;
+  font-size: clamp(14px, 1.27vw, 24px);
+  text-shadow: 0 2px 6px #031823;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, #081b2bbb, #10223877 73%, transparent);
+  padding: 0.5em 3.9em 0.5em 1.12em;
+}
+.replay-title i {
+  display: inline-block;
+  background: var(--gold);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+}
+.replay-controls {
+  right: 4.7vw;
+  bottom: 8.2%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.replay-controls button {
+  background: #071d30aa;
+  line-height: 1;
+  height: 39px;
+  border-radius: 22px;
+  border: 1px solid #fff3d849;
+  padding-inline: 16px;
+  box-shadow: 0 2px 10px #02111f44;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.replay-controls button:hover {
+  border-color: var(--gold);
+}
+.replay-track {
+  inset: auto 0 5.2%;
+  height: 2px;
+  background: #ffe5ac57;
+}
+.replay-track i {
+  height: 100%;
+  width: 100%;
+  display: block;
+  transform-origin: left center;
+  background: #ffdd9f;
+  box-shadow: 0 0 8px #fbc770bd;
+}
+.replay-stage.clean .replay-title,
+.replay-stage.clean .replay-controls,
+.replay-stage.clean .replay-track {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (max-width: 670px), (max-height: 470px) {
+  .replay-title {
+    font-size: 13px;
+    letter-spacing: 0.045em;
+    max-width: 95vw;
+    padding-right: 2.1em;
+  }
+  .replay-controls {
+    gap: 9px;
+  }
+  .replay-controls button {
+    padding: 0 13px;
+    font-size: 13px;
+    height: 37px;
+  }
+  .settled-tail {
+    column-gap: 20px;
+  }
+}
+@media (pointer: coarse) {
+  .replay-controls kbd {
+    display: none;
+  }
+}
+.replay-stage {
+  pointer-events: auto;
+}
+.replay-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.replay-controls button svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.replay-controls [data-cmd='hide-replay'] {
+  padding-inline: 13px;
+}
+.replay-stage #reel-text {
+  bottom: max(13%, calc(8.2% + 45px));
+}
+.replay-stage.clean #reel-text {
+  bottom: 11%;
+}
+@media (max-width: 670px), (max-height: 470px) {
+  .replay-controls {
+    right: max(4.7vw, env(safe-area-inset-right));
+    bottom: max(8%, env(safe-area-inset-bottom));
+  }
+  .replay-controls kbd {
+    display: none;
+  }
+  .replay-stage #reel-text {
+    font-size: clamp(14px, 3.8vw, 18px);
+    line-height: 1.55;
+    bottom: max(calc(8% + 45px), calc(env(safe-area-inset-bottom) + 45px));
+  }
+}
+
+/* 竖屏用十五枚带序号的印记做索引，第一屏就能读到选中条目。 */
+@media (max-width: 680px) and (orientation: portrait) {
+  .archive .folio-body {
+    padding-top: 12px;
+  }
+  .archive-split .overline {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .archive-split > article {
+    padding-bottom: 14px;
+  }
+  .archive-split > .fate-right {
+    padding-top: 14px;
+  }
+  .archive-split .fate-right p {
+    margin-bottom: 0.55em;
+    line-height: 1.75;
+  }
+  .archive-split .fate-right h3 {
+    margin: 0 0 6px;
+  }
+  .archive-index {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .archive-line {
+    padding: 0;
+    height: clamp(39px, 5.6vh, 52px);
+    gap: 0.41em;
+    justify-content: center;
+    border: 1px solid #d2e8e43b;
+    border-radius: 4px;
+    background: #d6e8de0c;
+    font-size: 14px;
+  }
+  .archive-line span {
+    display: none;
+  }
+  .archive-line em {
+    font-size: 15px;
+  }
+  .archive-line .icon {
+    margin: 0;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+  .archive-line:disabled {
+    opacity: 0.55;
+  }
+  .archive-line:not(:disabled) em {
+    color: inherit;
+  }
+  .archive-line.active {
+    border-color: var(--gold);
+    background: #f8cc7833;
+  }
+  .replay-end {
+    margin: 0 0 12px;
+  }
+}
+@media (min-width: 560px) and (max-height: 490px) and (orientation: landscape) {
+  .archive-line {
+    padding: 0.75em 0.46em;
+    font-size: 14px;
+  }
+  .archive-split .overline {
+    margin-bottom: 8px;
+  }
+  .archive-split .fate-right h3 {
+    margin: 0 0 5px;
+  }
+  .archive-split .fate-right p {
+    line-height: 1.65;
+  }
+}

@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1692" height="972" role="img" aria-labelledby="name" aria-describedby="summary" xml:lang="zh-CN"
+  style="background:#103e40;width:100%;height:100%">
+  <title id="name">孤魂岛：第七次潮汐 · 海岛上手卡</title>
+  <desc id="summary">陆地探索时用 W、A、S、D 移动，按住 Shift 奔跑，空格跳跃。用鼠标或方向键看四周，滚轮调远近，R 回正。F 或回车互动，数字键选答案。按 T 引路，再按住 W 跟随。P 暂停，V 静音或恢复。M 地图，J 手记，B 随身物品。C 取景，F 拍照，L 相册，H 显隐界面。触屏用左侧摇杆移动，划动场景看四周，点右下脚印切换奔跑，点上箭头跳跃，点左上任务文字引路，靠近物件点亮起的互动按钮。</desc>
+  <defs>
+    <style>
+      text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif; fill:#143e3d }
+      .song { font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif }
+      .cap text { font-weight:700; font-size:29px; fill:#fff3ce; text-anchor:middle }
+      .cap .alpha { font-family:Verdana,"DejaVu Sans",Arial,sans-serif; font-size:30px }
+      .cap .alt { font-size:24px; font-weight:500; fill:#6c5434 }
+      .sectionTitle { font-weight:800; font-size:36px; letter-spacing:2px }
+      .entry { font-size:32px; font-weight:600; text-anchor:end }
+      .tip { font-size:25px; font-weight:550; text-anchor:middle; fill:#6b4026 }
+      .touchAction { font-size:29px; font-weight:650; fill:#ffefc7; text-anchor:middle }
+      .touchResult { font-size:26px; font-weight:550; fill:#eec480; text-anchor:middle }
+      .touchInk { fill:none; stroke:#ffdc91; stroke-width:4; stroke-linejoin:round; stroke-linecap:round }
+      #narrow .entry { font-size:30px }
+      #narrow .tip { font-size:28px }
+      #narrow .touchAction { font-size:32px; text-anchor:start }
+      #narrow .touchResult { font-size:29px; text-anchor:start }
+      @media (max-aspect-ratio: 4/5) {
+        #wide { display:none }
+        #narrow { display:block }
+      }
+    </style>
+    <linearGradient id="frame" x2=".28" y2="1">
+      <stop stop-color="#f9da8f"/><stop offset=".31" stop-color="#ba8043"/><stop offset=".7" stop-color="#fbd488"/><stop offset="1" stop-color="#b4723d"/>
+    </linearGradient>
+    <linearGradient id="ocean" x2=".2" y2="1">
+      <stop stop-color="#145354"/><stop offset=".48" stop-color="#103e42"/><stop offset="1" stop-color="#0e3338"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".13" y2="1">
+      <stop stop-color="#ffedc5"/><stop offset="1" stop-color="#f4dbab"/>
+    </linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#388281"/><stop offset=".62" stop-color="#efbd81"/><stop offset="1" stop-color="#ffdd91"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".09" y2="1">
+      <stop stop-color="#30908c"/><stop offset="1" stop-color="#1b5b61"/>
+    </linearGradient>
+    <pattern id="paperFibre" width="59" height="47" patternUnits="userSpaceOnUse">
+      <path d="M5 8h12m15 17h17M4 35h8m11 -4h6M38 5h4" stroke="#fff9db" stroke-width="1.5" opacity=".44"/>
+      <path d="M13 21h7m14 5h9M6 3h4m-3 27h5M26 44h5" stroke="#805733" stroke-width="1" opacity=".12"/>
+    </pattern>
+    <pattern id="tides" width="90" height="45" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#85c1b4" stroke-width="1.7" opacity=".28">
+        <path d="M0 22Q45 -17 90 22M0 30Q45 -9 90 30M0 38Q45 -1 90 38"/>
+        <path d="M-45 44Q0 5 45 44Q90 5 135 44M-45 52Q0 13 45 52Q90 13 135 52M-45 60Q0 21 45 60Q90 21 135 60"/>
+      </g>
+    </pattern>
+    <g id="shellEmblem" stroke-linejoin="round" stroke-linecap="round">
+      <circle r="71" fill="#103f40" stroke="#f2d89a" stroke-width="3"/>
+      <circle r="63" stroke="#be9557" stroke-width="2.3" stroke-dasharray="2 7" fill="none"/>
+      <path d="M-8 26Q-49 14 -48 -11Q-47 -19 -39 -20Q-39 -33 -28 -32Q-21 -45 -11 -40Q0 -53 11 -40Q22 -45 28 -32Q39 -33 39 -20Q47 -19 48 -11Q49 14 8 26L14 34Q0 39 -14 34Z" fill="#f3ce83" stroke="#ffedb9" stroke-width="3"/>
+      <path d="M-38 -18Q-28 4 -8 19M-28 -31Q-22 -8 -5 19M-11 -39L-2 17M38 -18Q28 4 8 19M28 -31Q22 -8 5 19M11 -39L2 17" stroke="#a16b39" stroke-width="3" fill="none"/>
+      <path d="M-33 38Q-22 49 -11 40Q0 50 11 40Q22 49 33 38" stroke="#f8d386" fill="none" stroke-width="3"/>
+      <circle cy="20" r="10.5" fill="#fff1d2" stroke="#955534" stroke-width="2.4"/>
+    </g>
+    <g id="rose">
+      <path d="M-40 0H-16L0 -5L16 0H40M0 5L-16 0" fill="#bd8747" stroke="#b37c3a" stroke-width="1.9"/>
+      <circle r="3" fill="#fff1c5"/>
+    </g>
+    <!-- 标题图中的灯塔、海风和木屋。 -->
+    <g id="beacon" stroke="#1b4440" stroke-linejoin="round" stroke-width="3.3">
+      <path d="M-28 0L-17 -88H17L28 0Z" fill="#ebd293"/>
+      <path d="M-26 -21L-22 -47H22L26 -21Z" fill="#b14b31"/>
+      <path d="M7 0L4 -87H17L28 0Z" fill="#693b25" stroke="none" opacity=".3"/>
+      <path d="M-22 -88H22V-97H-22ZM-28 -94V-109M28 -94V-109M-28 -109H28" fill="#294f46"/>
+      <path d="M-15 -96V-119H15V-96Z" fill="#ffd384"/>
+      <rect x="-7" y="-116" width="14" height="18" rx="3" fill="#fff8d7" stroke="none"/>
+      <path d="M-23 -118L0 -132L23 -118ZM0 -132V-141" fill="#b04e34"/>
+      <circle cy="-140" r="3.7" fill="#d79a4d"/>
+      <path d="M-5 -58V-73Q0 -81 5 -73V-58ZM-7 0V-12Q0 -20 7 -12V0Z" fill="#214846"/>
+    </g>
+    <g id="pine">
+      <path d="M0 0V-43" stroke="#714632" stroke-width="5"/>
+      <path d="M-28 -9L-14 -28L-22 -27L-10 -44L-16 -43L0 -73L16 -45L10 -44L23 -28L15 -27L28 -9Z" fill="#19594f" stroke="#174440" stroke-linejoin="round" stroke-width="2.5"/>
+      <path d="M0 -70L-16 -43L-11 -44L-21 -28L-14 -27L-27 -10L0 -21Z" fill="#648a52"/>
+      <path d="M-11 -47L0 -65L1 -52M-15 -30L0 -42V-37" fill="#a5a653"/>
+    </g>
+    <g id="house" stroke="#174543" stroke-width="3" stroke-linejoin="round">
+      <path d="M-57 -43H68V-2H-57Z" fill="#f3d9a1"/>
+      <path d="M-55 -13H68M15 -43V-4M-47 -42V-4M59 -47V-4" stroke="#74422e" stroke-width="6"/>
+      <path d="M32 -65V-85H45V-63Z" fill="#d68c4d"/>
+      <path d="M-69 -40L-42 -76H37L77 -40Z" fill="#ab472c"/>
+      <path d="M-42 -77H33M-60 -45H64" stroke="#f1a760" stroke-width="4"/>
+      <path d="M-56 -56H49M-48 -65H39M-22 -73L-32 -46M-1 -73L-3 -46M15 -73L25 -46" stroke="#733f2f" stroke-width="2"/>
+      <path d="M-10 -2V-28H4V-2M-40 -32H-21V-17H-40ZM33 -32H47V-17H33Z" fill="#ffb965"/>
+      <path d="M-30 -30V-18M39 -30V-19" stroke-width="2"/>
+      <path d="M-67 -1H73" stroke-width="5"/>
+    </g>
+    <g id="gulls" fill="none" stroke-linecap="round">
+      <path d="M-44 -4Q-28 -9 -21 4Q-13 -8 6 -5M17 7Q28 4 35 14Q46 1 61 5" stroke="#feedc3" stroke-width="3.8"/>
+      <path d="M-21 -12Q-10 -17 -3 -9Q6 -21 19 -18" stroke="#ffe293" stroke-width="2.7"/>
+    </g>
+    <g id="coast">
+      <path d="M2 122Q29 88 71 87Q114 25 218 51Q272 -8 373 23Q422 -4 492 20Q571 -4 646 56Q709 56 767 112L770 134H0Z" fill="url(#dawn)"/>
+      <circle cx="406" cy="75" r="53" fill="#fff0bd"/>
+      <path d="M76 90L148 76L188 91L239 61L274 76L342 88L385 74L407 93L482 86L523 59L577 82L624 74L704 91L780 126H35Z" fill="#719683"/>
+      <path d="M20 121L94 77L166 96L237 79L308 107L412 84L490 104L553 64L717 84L779 131H9Z" fill="#41766e"/>
+      <path d="M-46 121Q131 111 290 120Q478 107 753 115L802 143Q574 168 370 151Q224 177 -46 150Z" fill="url(#sea)"/>
+      <path d="M84 136H216M183 150H296M339 125H405M382 138H478M466 144H524M651 152H740" stroke="#9bc5a2" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M31 129H79M313 134H379M392 146H453M448 122H476" stroke="#ffe198" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-14 129Q4 102 83 105Q148 66 242 100Q267 101 311 116L363 130Z" fill="#174941"/>
+      <path d="M25 121L112 91L149 106L205 87L268 106L302 130Z" fill="#578151"/>
+      <path d="M213 21L421 35L218 45Z" fill="#ffe5a0" opacity=".45"/>
+      <use xlink:href="#pine" transform="translate(103 120) scale(.91)"/>
+      <use xlink:href="#pine" transform="translate(146 108) scale(1.11)"/>
+      <use xlink:href="#beacon" transform="translate(212 109) scale(.74)"/>
+      <use xlink:href="#pine" transform="translate(250 119) scale(.68)"/>
+      <path d="M37 139Q103 128 177 136Q264 126 316 147" stroke="#95b585" stroke-width="3" fill="none"/>
+      <path d="M467 113Q535 82 621 105Q697 83 727 101L819 141L788 152L687 141L610 151L488 141Z" fill="#2b5f49"/>
+      <path d="M481 132L559 107L616 120L664 108L711 97L778 131Z" fill="#96a24f"/>
+      <path d="M445 124L506 124L553 138H441Z" fill="#9c6131" stroke="#663d26" stroke-width="2.6"/>
+      <path d="M443 123V145M470 121V143M492 121V139" stroke="#633f29" stroke-width="4"/>
+      <use xlink:href="#pine" transform="translate(562 127) scale(1.27)"/>
+      <use xlink:href="#house" transform="translate(645 128) scale(.96)"/>
+      <use xlink:href="#pine" transform="translate(728 135) scale(1.45)"/>
+      <use xlink:href="#pine" transform="translate(777 140) scale(.86)"/>
+      <path d="M442 150Q613 129 776 143L825 155L669 165Z" fill="#134d44"/>
+      <path d="M358 68H401M375 76H459M280 51H335" stroke="#ffefc4" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+      <use xlink:href="#gulls" transform="translate(489 37) scale(.73)"/>
+    </g>
+    <!-- 分组图标。 -->
+    <g id="walkMark" fill="none" stroke="#195855" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle r="27" stroke="#9f7736" stroke-width="2.4"/>
+      <circle r="20" stroke="#317268" stroke-width="2.8"/>
+      <path d="M-24 0H-17M17 0H24M0 -24V-17M0 17V24" stroke-width="2.2"/>
+      <path d="M-10 15L-7 -4L10 -15L7 4Z" fill="#1e645d"/>
+      <path d="M-7 -4L10 -15L7 4Z" fill="#b9442a" stroke="#a14126"/>
+      <circle r="3.1" fill="#f6db95" stroke="none"/>
+    </g>
+    <g id="chatMark" stroke-linejoin="round" stroke-width="3.5" stroke="#1c5853">
+      <path d="M-22 -9Q-19 -23 0 -24Q23 -24 25 -6Q27 12 9 17L-8 26L-6 17Q-27 13 -22 -9Z" fill="#fbe8b6"/>
+      <path d="M-12 -4H12M-12 5H3" stroke="#b54328" stroke-linecap="round" stroke-width="4"/>
+      <path d="M-24 -20L-18 -14M-9 -29V-24" stroke="#aa793b" stroke-linecap="round"/>
+    </g>
+    <g id="bagMark" stroke-linejoin="round" stroke-width="3.2" stroke="#154d48">
+      <path d="M-9 -16V-21Q0 -29 9 -21V-16" fill="none" stroke-width="4"/>
+      <rect x="-22" y="-16" width="44" height="37" rx="7" fill="#e9b865"/>
+      <path d="M-25 -9Q-25 -17 -19 -17H19Q25 -17 25 -9L20 1Q0 9 -20 1Z" fill="#29786b"/>
+      <rect x="-6" y="-3" width="12" height="12" rx="3" fill="#ffedbe"/>
+      <path d="M-15 13H-8M8 13H15" stroke="#98522c" stroke-linecap="round"/>
+    </g>
+    <!-- 触屏操作按实际按钮和手势绘制。 -->
+    <g id="stick" class="touchInk">
+      <ellipse cx="-5" cy="8" rx="26" ry="19" stroke="#93c8ae" stroke-width="3"/>
+      <ellipse cx="-5" cy="8" rx="14" ry="10" stroke="#73a88f" stroke-width="2.4"/>
+      <path d="M-5 9L11 -11" stroke-width="7"/>
+      <circle cx="13" cy="-13" r="13" fill="#db9952" stroke="#ffe0a0"/>
+      <path d="M7 -15Q10 -23 16 -20" stroke="#fff1c1" stroke-width="2.6"/>
+    </g>
+    <g id="turn" class="touchInk">
+      <path d="M-30 -9H-10M-22 -17L-30 -9L-22 -1M10 -9H30M22 -17L30 -9L22 -1"/>
+      <path d="M-6 10V-13Q-5 -23 2 -19Q6 -16 5 -11V0Q12 -4 15 3Q22 1 24 11L19 24L-1 26L-18 10Q-18 4 -12 4Z" fill="#225b56" stroke="#ffedbc" stroke-width="3.3"/>
+    </g>
+    <g id="sprint" class="touchInk">
+      <g transform="translate(-12 5) rotate(-17)">
+        <path d="M-6 5Q-16 -21 -1 -23Q11 -22 6 -4L5 6Z" fill="#ffe2a0" stroke-width="1.5"/>
+        <path d="M-5 12H5Q6 21 0 21Q-6 21 -5 12Z" fill="#ffe2a0" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(12 -7) rotate(13)">
+        <path d="M-6 5Q-16 -21 -1 -23Q11 -22 6 -4L5 6Z" fill="#ffe2a0" stroke-width="1.5"/>
+        <path d="M-5 12H5Q6 21 0 21Q-6 21 -5 12Z" fill="#ffe2a0" stroke-width="1.5"/>
+      </g>
+    </g>
+    <g id="jump" class="touchInk">
+      <path d="M0 16V-24M-17 -7L0 -24L17 -7" stroke-width="5.6"/>
+      <path d="M-21 25Q0 21 21 25" stroke="#91bba0" stroke-width="3.1"/>
+    </g>
+    <g id="quest" class="touchInk">
+      <path d="M5 -12L17 -24L29 -12L17 0Z" fill="#e1a34b" stroke-width="3.5"/>
+      <path d="M-28 25Q-26 14 -11 14L-5 14Q6 13 3 6Q1 3 -8 3Q-24 2 -21 -7Q-18 -14 -5 -12" stroke-dasharray="4.3 7.3" stroke-width="4.6" stroke="#ffeab8"/>
+    </g>
+    <g id="tap" class="touchInk">
+      <path d="M-24 -23H23Q28 -23 28 -17V7Q28 14 23 14H-2L-15 24V14H-23Q-29 14 -29 9V-17Q-29 -23 -24 -23Z"/>
+      <path d="M-14 -5H-13M-1 -5H0M12 -5H13" stroke-width="6" stroke="#fff2c3"/>
+    </g>
+    <g id="phone" class="touchInk">
+      <rect x="-40" y="-25" width="80" height="50" rx="8"/>
+      <path d="M-31 -14V14M26 -22V22" stroke-width="3"/>
+      <circle cx="33" r="3" fill="#f3ce8b" stroke="none"/>
+      <path d="M-17 1H-5M-11 -5V7M12 -5H13M7 3H8" stroke="#ffeaba" stroke-width="4"/>
+    </g>
+    <g id="brassStud">
+      <circle r="8" fill="#694d2e" stroke="#f4d078" stroke-width="2.2"/>
+      <circle cy="-1" r="4.4" fill="#f2d18a"/>
+    </g>
+    <g id="widePanel">
+      <path d="M15 0H505L520 15V535L505 550H15L0 535V15Z" fill="#072e31" transform="translate(1 7)"/>
+      <path d="M15 0H505L520 15V535L505 550H15L0 535V15Z" fill="url(#paper)" stroke="#d3a158" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="11" y="12" width="498" height="526" fill="url(#paperFibre)" opacity=".6"/>
+      <path d="M22 10H498Q499 20 510 22V528Q499 528 498 540H22Q20 528 10 528V22Q21 20 22 10Z" fill="none" stroke="#b48146" stroke-width="1.65"/>
+      <path d="M28 79H492M28 481H492" stroke="#a57b45" stroke-width="2.2"/>
+      <path d="M28 149H492M28 214H492M28 279H492M28 344H492M28 409H492" stroke="#cead74" stroke-width="1.35"/>
+      <use xlink:href="#rose" transform="translate(442 46) scale(1.13)"/>
+      <path d="M32 511l6 -6l6 6l-6 6ZM476 511l6 -6l6 6l-6 6Z" fill="#b27c3e"/>
+    </g>
+    <g id="narrowPanel">
+      <path d="M14 0H760L774 14V330L760 344H14L0 330V14Z" fill="url(#paper)" stroke="#d3a158" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M23 10H751Q752 20 764 22V322Q752 322 751 334H23Q21 322 10 322V22Q21 20 23 10Z" fill="none" stroke="#b48146" stroke-width="1.65"/>
+      <path d="M27 72H747M27 275H747" stroke="#a57b45" stroke-width="2.2"/>
+      <path d="M28 139H372M402 139H746M28 207H372M402 207H746M387 84V264" stroke="#cead74" stroke-width="1.65"/>
+      <use xlink:href="#rose" transform="translate(686 42) scale(1.32)"/>
+    </g>
+    <g id="cap-walk" class="cap">
+        <g transform="translate(0 0)"><rect x="0" y="-20" width="42" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="40" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H32Q36 -18 36 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="21" y="10" class="alpha">W</text></g>
+        <g transform="translate(48 0)"><rect x="0" y="-20" width="42" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="40" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H32Q36 -18 36 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="21" y="10" class="alpha">A</text></g>
+        <g transform="translate(96 0)"><rect x="0" y="-20" width="42" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="40" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H32Q36 -18 36 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="21" y="10" class="alpha">S</text></g>
+        <g transform="translate(144 0)"><rect x="0" y="-20" width="42" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="40" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H32Q36 -18 36 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="21" y="10" class="alpha">D</text></g>
+    </g>
+    <g id="cap-run" class="cap">
+        <rect x="0" y="-20" width="98" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="96" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H88Q92 -18 92 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="49" y="10" style="font-family:Verdana,Arial,sans-serif;font-size:27px">Shift</text>
+    </g>
+    <g id="cap-space" class="cap">
+        <rect x="0" y="-20" width="96" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="94" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H86Q90 -18 90 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="48" y="10" style="font-size:26px">空格</text>
+    </g>
+    <g id="cap-drag" class="cap">
+        <rect x="0" y="-20" width="89" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="87" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H79Q83 -18 83 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="44.5" y="10" style="font-size:26px">右键</text>
+    </g>
+    <g id="cap-wheel" class="cap">
+        <rect x="0" y="-20" width="89" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="87" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H79Q83 -18 83 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="44.5" y="10" style="font-size:26px">滚轮</text>
+    </g>
+    <g id="cap-R" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">R</text>
+    </g>
+    <g id="cap-act" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#742e1d"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#ad412d" stroke="#742e1d" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#eea16c" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">F</text>
+        <text class="alt" x="77" y="8">或</text>
+        <g transform="translate(103 0)"><rect x="0" y="-20" width="84" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="82" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H74Q78 -18 78 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="42" y="10" style="font-size:26px">回车</text></g>
+    </g>
+    <g id="cap-digit" class="cap">
+        <rect x="0" y="-20" width="118" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="116" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H108Q112 -18 112 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="59" y="10" style="font-size:26px">数字键</text>
+    </g>
+    <g id="cap-T" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#742e1d"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#ad412d" stroke="#742e1d" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#eea16c" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">T</text>
+    </g>
+    <g id="cap-W" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">W</text>
+    </g>
+    <g id="cap-P" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">P</text>
+    </g>
+    <g id="cap-V" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">V</text>
+    </g>
+    <g id="cap-M" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">M</text>
+    </g>
+    <g id="cap-J" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">J</text>
+    </g>
+    <g id="cap-B" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">B</text>
+    </g>
+    <g id="cap-C" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">C</text>
+    </g>
+    <g id="cap-L" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">L</text>
+    </g>
+    <g id="cap-H" class="cap">
+        <rect x="0" y="-20" width="49" height="45" rx="8" fill="#103932"/>
+        <rect x="1" y="-23" width="47" height="43" rx="7" fill="#205b53" stroke="#103932" stroke-width="2.2"/>
+        <path d="M6 -15Q6 -18 10 -18H39Q43 -18 43 -15" fill="none" stroke="#80a888" stroke-width="1.8"/>
+        <text x="24.5" y="10" class="alpha">H</text>
+    </g>
+  </defs>
+  <!-- 横向卡片适合桌面和横屏。按键聚在左侧，动作靠右对齐。 -->
+  <svg id="wide" width="100%" height="100%" viewBox="0 0 1692 972">
+    <rect width="1692" height="972" fill="url(#ocean)"/>
+    <path d="M25 25H1667V172H25Z" fill="url(#tides)" opacity=".37"/>
+    <rect x="14" y="14" width="1664" height="944" rx="18" stroke="url(#frame)" stroke-width="3.5" fill="none"/>
+    <path d="M99 23H1593M99 949H1593" stroke="#f8d590" stroke-width="1.1" opacity=".8"/>
+    <use xlink:href="#brassStud" x="31" y="31"/><use xlink:href="#brassStud" x="1661" y="31"/>
+    <use xlink:href="#brassStud" x="31" y="941"/><use xlink:href="#brassStud" x="1661" y="941"/>
+    <use xlink:href="#shellEmblem" x="124" y="107"/>
+    <text x="226" y="77" font-size="29" font-weight="550" letter-spacing="3.4" style="fill:#f4cd82">孤魂岛 · 第七次潮汐</text>
+    <text x="218" y="157" font-size="74" class="song" font-weight="800" letter-spacing="5" style="fill:#fff0c8">海岛上手卡</text>
+    <g transform="translate(637 127)">
+      <path d="M12 -26H148L160 -14V14L148 26H12L0 14V-14Z" fill="#ffe4aa" stroke="#ddae67" stroke-width="2"/>
+      <text x="81" y="10" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="2">陆地探索</text>
+    </g>
+    <use xlink:href="#gulls" transform="translate(780 69) scale(.71)"/>
+    <use xlink:href="#coast" transform="translate(875 31) scale(.93 .94)"/>
+    <g class="panel" transform="translate(42 200)">
+      <use xlink:href="#widePanel"/>
+      <use xlink:href="#walkMark" x="56" y="45"/>
+      <text class="sectionTitle" x="100" y="58">移动与视角</text>
+      <g class="row" transform="translate(0 116)">
+        <use xlink:href="#cap-walk" transform="translate(36 0) scale(1)"/>
+        <path d="M243 0H399" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">移动</text>
+      </g>
+      <g class="row" transform="translate(0 181)">
+        <use xlink:href="#cap-run" transform="translate(36 0) scale(1)"/>
+        <path d="M155 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">按住奔跑</text>
+      </g>
+      <g class="row" transform="translate(0 246)">
+        <use xlink:href="#cap-space" transform="translate(36 0) scale(1)"/>
+        <path d="M153 0H399" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">跳跃</text>
+      </g>
+      <g class="row" transform="translate(0 311)">
+        <use xlink:href="#cap-drag" transform="translate(36 0) scale(1)"/>
+        <path d="M146 0H303" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">拖动转视角</text>
+      </g>
+      <g class="row" transform="translate(0 376)">
+        <use xlink:href="#cap-wheel" transform="translate(36 0) scale(1)"/>
+        <path d="M146 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">调整远近</text>
+      </g>
+      <g class="row" transform="translate(0 441)">
+        <use xlink:href="#cap-R" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">镜头回正</text>
+      </g>
+      <text class="tip" x="260" y="519">单击场景捕获鼠标，也可用方向键。</text>
+    </g>
+    <g class="panel" transform="translate(586 200)">
+      <use xlink:href="#widePanel"/>
+      <use xlink:href="#chatMark" x="56" y="45"/>
+      <text class="sectionTitle" x="100" y="58">互动与引路</text>
+      <g class="row" transform="translate(0 116)">
+        <use xlink:href="#cap-act" transform="translate(36 0) scale(1)"/>
+        <path d="M244 0H303" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">互动、继续</text>
+      </g>
+      <g class="row" transform="translate(0 181)">
+        <use xlink:href="#cap-digit" transform="translate(36 0) scale(1)"/>
+        <path d="M175 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">选择答案</text>
+      </g>
+      <g class="row" transform="translate(0 246)">
+        <use xlink:href="#cap-T" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H271" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">点亮引路足迹</text>
+      </g>
+      <g class="row" transform="translate(0 311)">
+        <use xlink:href="#cap-W" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H271" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">按住沿足迹走</text>
+      </g>
+      <g class="row" transform="translate(0 376)">
+        <use xlink:href="#cap-P" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H399" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">暂停</text>
+      </g>
+      <g class="row" transform="translate(0 441)">
+        <use xlink:href="#cap-V" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H303" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">静音或恢复</text>
+      </g>
+      <text class="tip" x="260" y="519">手动转向，就能离开引路。</text>
+    </g>
+    <g class="panel" transform="translate(1130 200)">
+      <use xlink:href="#widePanel"/>
+      <use xlink:href="#bagMark" x="56" y="45"/>
+      <text class="sectionTitle" x="100" y="58">地图与留影</text>
+      <g class="row" transform="translate(0 116)">
+        <use xlink:href="#cap-M" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">岛屿地图</text>
+      </g>
+      <g class="row" transform="translate(0 181)">
+        <use xlink:href="#cap-J" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">潮汐手记</text>
+      </g>
+      <g class="row" transform="translate(0 246)">
+        <use xlink:href="#cap-B" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">随身物品</text>
+      </g>
+      <g class="row" transform="translate(0 311)">
+        <use xlink:href="#cap-C" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H303" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">打开取景器</text>
+      </g>
+      <g class="row" transform="translate(0 376)">
+        <use xlink:href="#cap-L" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H335" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">旅途相册</text>
+      </g>
+      <g class="row" transform="translate(0 441)">
+        <use xlink:href="#cap-H" transform="translate(36 0) scale(1)"/>
+        <path d="M106 0H239" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="482" y="10">显示或隐藏界面</text>
+      </g>
+      <text class="tip" x="260" y="519">按 C 取景，再按 F 拍照。</text>
+    </g>
+    <!-- 左手移动，右手划动；两侧点按区以图标和文字共同提示。 -->
+    <g id="wideTouch" transform="translate(42 771)">
+      <path d="M17 0H1591L1608 17V146L1591 163H17L0 146V17Z" fill="#113b3e" stroke="#b18654" stroke-width="2.2"/>
+      <path d="M18 10H206V153H18L10 145V18Z" fill="url(#tides)"/>
+      <use xlink:href="#phone" x="108" y="57"/>
+      <text x="108" y="126" font-size="34" font-weight="700" text-anchor="middle" style="fill:#ffe9b6">触屏操作</text>
+      <path d="M213 21V142" stroke="#cc9c58" stroke-width="2.5"/>
+      <path d="M445 27V136M677 27V136M909 27V136M1141 27V136M1373 27V136" stroke="#668c7b" stroke-width="1.9" stroke-dasharray="2 7"/>
+      <g class="gesture" transform="translate(329 48)">
+        <use xlink:href="#stick"/>
+        <text class="touchAction" x="0" y="56">左侧摇杆</text>
+        <text class="touchResult" x="0" y="91">移动</text>
+      </g>
+      <g class="gesture" transform="translate(561 48)">
+        <use xlink:href="#turn"/>
+        <text class="touchAction" x="0" y="56">划动场景</text>
+        <text class="touchResult" x="0" y="91">转视角</text>
+      </g>
+      <g class="gesture" transform="translate(793 48)">
+        <use xlink:href="#sprint"/>
+        <text class="touchAction" x="0" y="56">点右下脚印</text>
+        <text class="touchResult" x="0" y="91">切换奔跑</text>
+      </g>
+      <g class="gesture" transform="translate(1025 48)">
+        <use xlink:href="#jump"/>
+        <text class="touchAction" x="0" y="56">点上箭头</text>
+        <text class="touchResult" x="0" y="91">跳跃</text>
+      </g>
+      <g class="gesture" transform="translate(1257 48)">
+        <use xlink:href="#quest"/>
+        <text class="touchAction" x="0" y="56">点左上任务</text>
+        <text class="touchResult" x="0" y="91">引路</text>
+      </g>
+      <g class="gesture" transform="translate(1489 48)">
+        <use xlink:href="#tap"/>
+        <text class="touchAction" x="0" y="56">点互动按钮</text>
+        <text class="touchResult" x="0" y="91">交谈、调查</text>
+      </g>
+    </g>
+  </svg>
+  <!-- 竖屏先给触控手势，再按两列列出键盘操作。 -->
+  <svg id="narrow" width="100%" height="100%" viewBox="0 0 834 1652" display="none">
+    <rect x="12" y="12" width="810" height="1628" rx="17" stroke="url(#frame)" stroke-width="3.4" fill="url(#ocean)"/>
+    <path d="M25 25H808V156H25Z" fill="url(#tides)" opacity=".55"/>
+    <use xlink:href="#shellEmblem" transform="translate(103 95) scale(.84)"/>
+    <text x="191" y="70" font-size="29" font-weight="550" letter-spacing="3" style="fill:#f4cd82">孤魂岛 · 第七次潮汐</text>
+    <text x="182" y="139" font-size="65" class="song" font-weight="800" letter-spacing="4" style="fill:#fff0c8">海岛上手卡</text>
+    <g transform="translate(556 116)">
+      <path d="M9 -21H132L142 -12V12L132 21H9L0 12V-12Z" fill="#ffe4aa" stroke="#ddae67" stroke-width="2"/>
+      <text x="71" y="9" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2">陆地探索</text>
+    </g>
+    <use xlink:href="#gulls" transform="translate(633 58) scale(.85)"/>
+    <use xlink:href="#beacon" transform="translate(759 146) scale(.77)"/>
+    <path d="M710 152Q729 135 755 141Q785 134 806 152Z" fill="#a2ae70"/>
+    <g id="narrowTouch" transform="translate(30 175)">
+      <path d="M16 0H758L774 16V332L758 348H16L0 332V16Z" stroke="#d7a862" stroke-width="2.8" fill="#123a3f"/>
+      <use xlink:href="#phone" transform="translate(63 45) scale(.75)"/>
+      <text x="116" y="58" font-size="36" font-weight="700" style="fill:#fff0c5">触屏操作</text>
+      <text x="741" y="56" text-anchor="end" font-size="28" font-weight="550" style="fill:#f5cf83">横屏能看得更宽</text>
+      <path d="M24 83H750" stroke="#ce9d5a" stroke-width="2.4"/>
+      <path d="M387 98V332M26 170H365M409 170H748M26 255H365M409 255H748" stroke="#73a08b" stroke-width="1.9" stroke-dasharray="2 7"/>
+      <g class="gesture" transform="translate(70 126)">
+        <use xlink:href="#stick"/>
+        <text class="touchAction" x="60" y="-4">左侧摇杆</text>
+        <text class="touchResult" x="60" y="31">移动</text>
+      </g>
+      <g class="gesture" transform="translate(457 126)">
+        <use xlink:href="#turn"/>
+        <text class="touchAction" x="60" y="-4">划动场景</text>
+        <text class="touchResult" x="60" y="31">转视角</text>
+      </g>
+      <g class="gesture" transform="translate(70 211)">
+        <use xlink:href="#sprint"/>
+        <text class="touchAction" x="60" y="-4">点右下脚印</text>
+        <text class="touchResult" x="60" y="31">切换奔跑</text>
+      </g>
+      <g class="gesture" transform="translate(457 211)">
+        <use xlink:href="#jump"/>
+        <text class="touchAction" x="60" y="-4">点上箭头</text>
+        <text class="touchResult" x="60" y="31">跳跃</text>
+      </g>
+      <g class="gesture" transform="translate(70 296)">
+        <use xlink:href="#quest"/>
+        <text class="touchAction" x="60" y="-4">点左上任务</text>
+        <text class="touchResult" x="60" y="31">引路</text>
+      </g>
+      <g class="gesture" transform="translate(457 296)">
+        <use xlink:href="#tap"/>
+        <text class="touchAction" x="60" y="-4">点互动按钮</text>
+        <text class="touchResult" x="60" y="31">交谈、调查</text>
+      </g>
+    </g>
+    <g class="panel" transform="translate(30 544)">
+      <use xlink:href="#narrowPanel"/>
+      <use xlink:href="#walkMark" x="56" y="41"/>
+      <text class="sectionTitle" x="100" y="54">移动与视角</text>
+      <g class="row" transform="translate(0 105)">
+        <use xlink:href="#cap-walk" transform="translate(29 0) scale(0.89)"/>
+        <path d="M215.54 0H287" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">移动</text>
+      </g>
+      <g class="row" transform="translate(0 105)">
+        <use xlink:href="#cap-run" transform="translate(407 0) scale(1)"/>
+        <path d="M526 0H603" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">按住奔跑</text>
+      </g>
+      <g class="row" transform="translate(0 173)">
+        <use xlink:href="#cap-space" transform="translate(29 0) scale(1)"/>
+        <path d="M146 0H287" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">跳跃</text>
+      </g>
+      <g class="row" transform="translate(0 173)">
+        <use xlink:href="#cap-drag" transform="translate(407 0) scale(1)"/>
+        <path d="M517 0H573" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">拖动转视角</text>
+      </g>
+      <g class="row" transform="translate(0 241)">
+        <use xlink:href="#cap-wheel" transform="translate(29 0) scale(1)"/>
+        <path d="M139 0H227" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">调整远近</text>
+      </g>
+      <g class="row" transform="translate(0 241)">
+        <use xlink:href="#cap-R" transform="translate(407 0) scale(1)"/>
+        <path d="M477 0H603" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">镜头回正</text>
+      </g>
+      <text class="tip" x="387" y="315">单击场景捕获鼠标，也可用方向键。</text>
+    </g>
+    <g class="panel" transform="translate(30 908)">
+      <use xlink:href="#narrowPanel"/>
+      <use xlink:href="#chatMark" x="56" y="41"/>
+      <text class="sectionTitle" x="100" y="54">互动与引路</text>
+      <g class="row" transform="translate(0 105)">
+        <use xlink:href="#cap-act" transform="translate(29 0) scale(0.89)"/>
+        <text class="entry" x="366" y="10">互动、继续</text>
+      </g>
+      <g class="row" transform="translate(0 105)">
+        <use xlink:href="#cap-digit" transform="translate(407 0) scale(1)"/>
+        <path d="M546 0H603" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">选择答案</text>
+      </g>
+      <g class="row" transform="translate(0 173)">
+        <use xlink:href="#cap-T" transform="translate(29 0) scale(1)"/>
+        <path d="M99 0H167" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">点亮引路足迹</text>
+      </g>
+      <g class="row" transform="translate(0 173)">
+        <use xlink:href="#cap-W" transform="translate(407 0) scale(1)"/>
+        <path d="M477 0H543" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">按住沿足迹走</text>
+      </g>
+      <g class="row" transform="translate(0 241)">
+        <use xlink:href="#cap-P" transform="translate(29 0) scale(1)"/>
+        <path d="M99 0H287" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">暂停</text>
+      </g>
+      <g class="row" transform="translate(0 241)">
+        <use xlink:href="#cap-V" transform="translate(407 0) scale(1)"/>
+        <path d="M477 0H573" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">静音或恢复</text>
+      </g>
+      <text class="tip" x="387" y="315">手动转向，就能离开引路。</text>
+    </g>
+    <g class="panel" transform="translate(30 1272)">
+      <use xlink:href="#narrowPanel"/>
+      <use xlink:href="#bagMark" x="56" y="41"/>
+      <text class="sectionTitle" x="100" y="54">地图与留影</text>
+      <g class="row" transform="translate(0 105)">
+        <use xlink:href="#cap-M" transform="translate(29 0) scale(1)"/>
+        <path d="M99 0H227" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">岛屿地图</text>
+      </g>
+      <g class="row" transform="translate(0 105)">
+        <use xlink:href="#cap-J" transform="translate(407 0) scale(1)"/>
+        <path d="M477 0H603" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">潮汐手记</text>
+      </g>
+      <g class="row" transform="translate(0 173)">
+        <use xlink:href="#cap-B" transform="translate(29 0) scale(1)"/>
+        <path d="M99 0H227" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">随身物品</text>
+      </g>
+      <g class="row" transform="translate(0 173)">
+        <use xlink:href="#cap-C" transform="translate(407 0) scale(1)"/>
+        <path d="M477 0H573" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">打开取景器</text>
+      </g>
+      <g class="row" transform="translate(0 241)">
+        <use xlink:href="#cap-L" transform="translate(29 0) scale(1)"/>
+        <path d="M99 0H227" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="366" y="10">旅途相册</text>
+      </g>
+      <g class="row" transform="translate(0 241)">
+        <use xlink:href="#cap-H" transform="translate(407 0) scale(1)"/>
+        <path d="M477 0H513" stroke="#bea06a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray=".1 9"/>
+        <text class="entry" x="742" y="10">显示或隐藏界面</text>
+      </g>
+      <text class="tip" x="387" y="315">按 C 取景，再按 F 拍照。</text>
+    </g>
+  </svg>
+</svg>

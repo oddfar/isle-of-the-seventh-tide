@@ -1,0 +1,399 @@
+/* 单筒镜保留窄边的海面，周围的深色晕光随画面比例延伸。 */
+.telescope {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 88% at center, transparent 42%, #04192257 61%, #031320e8 82%, #030f17 102%);
+  color: #fff3ce;
+  pointer-events: none;
+}
+.telescope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 5vmin #06172799;
+}
+.reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 33vmin, 358px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff2bd5c;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 3px #142125cb);
+}
+.reticle:before,
+.reticle:after,
+.reticle i,
+.reticle b {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, transparent 0%, #ffedb9 74%, #fffff8);
+  height: 1px;
+  width: 64%;
+  top: 50%;
+}
+.reticle:before {
+  right: 57%;
+}
+.reticle:after {
+  left: 57%;
+  transform: rotate(180deg);
+}
+.reticle i,
+.reticle b {
+  transform-origin: 100% 50%;
+  right: 50%;
+  width: 48%;
+}
+.reticle i {
+  transform: translateY(-2.2vmin) rotate(90deg);
+}
+.reticle b {
+  transform: translateY(2.2vmin) rotate(-90deg);
+}
+.reticle small {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff5d5;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ffdf9a44;
+}
+.scope-north,
+.scope-bottom,
+.telescope p {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  text-shadow:
+    0 2px 6px #05131e,
+    0 1px 10px #0e1a22;
+  white-space: nowrap;
+  letter-spacing: 0.14em;
+}
+.scope-north {
+  top: 7vh;
+  gap: 14px;
+  font: 600 16px var(--serif);
+}
+.scope-north::before,
+.scope-north::after {
+  content: '';
+  height: 12px;
+  width: clamp(58px, 19vw, 234px);
+  background:
+    repeating-linear-gradient(90deg, #ffeecc 0 1px, transparent 1px 14px) 50% 50% / auto 6px no-repeat,
+    repeating-linear-gradient(90deg, #fbd68b 0 1px, transparent 1px 70px);
+  mask-image: linear-gradient(to right, transparent, #000);
+}
+.scope-north::after {
+  transform: scaleX(-1);
+}
+.scope-bottom {
+  bottom: 8.7vh;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 94vw;
+}
+#landmark {
+  flex: 1 0 100%;
+  text-align: center;
+  letter-spacing: 0.19em;
+  font: 600 clamp(18px, 2.1vw, 27px)/1.4 var(--serif);
+  margin-bottom: 6px;
+  filter: drop-shadow(0 1px 5px #0e2135);
+}
+.telescope .optics {
+  display: flex;
+  align-items: center;
+  padding: 4px 6px;
+  gap: 6px;
+  border: 1px solid #ffe4a95c;
+  background: #071e2fc7;
+  border-radius: 40px;
+  backdrop-filter: blur(8px);
+}
+.optics button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 13px;
+  gap: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.optics button:hover {
+  background: #ffebbe21;
+}
+.optics .scope-btn {
+  font-size: 21px;
+  padding-inline: 0;
+}
+.optics .scope-tag {
+  background: #ffe5ad;
+  color: #123048;
+}
+.optics .scope-tag:hover {
+  background: #ffefcc;
+  color: #0e2230;
+}
+.scope-tag kbd {
+  color: #fff8e9;
+  background: #183847;
+}
+.optics .icon {
+  width: 18px;
+  height: 18px;
+}
+#scope-zoom {
+  min-width: 4.7em;
+  font-size: 14px;
+  text-align: center;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.telescope p {
+  bottom: 3.3vh;
+  font-size: 13px;
+  color: #fffbef;
+}
+#altitude {
+  white-space: nowrap;
+}
+#kite-mark {
+  text-shadow: 0 2px 5px #152636;
+}
+#air-lift.cooling svg {
+  opacity: 0.13;
+}
+#lift-meter {
+  position: absolute;
+  display: flex;
+  gap: 11px;
+  right: var(--edge);
+  top: 50%;
+  align-items: center;
+  transform: translateY(-50%);
+  color: #fff5da;
+  filter: drop-shadow(0 2px 3px #123041);
+}
+#lift-meter span {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  text-shadow: 0 1px 3px #091c29;
+  font-variant-numeric: tabular-nums;
+}
+#lift-meter > div {
+  border: 1px solid #ffefbd8c;
+  height: 113px;
+  background: #0829389e;
+  padding: 3px 2px;
+  width: 9px;
+  border-radius: 8px;
+}
+#lift-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: #fff0c1;
+  transform-origin: 50% 0;
+}
+#lift-meter.rising i {
+  transform-origin: 50% 100%;
+  background: #79ffef;
+}
+#aerie-ui .hud-bottom button:focus-visible {
+  outline: 2px solid #ffefcb;
+}
+#aerie-ui .quick-guide {
+  max-width: calc(100vw - 268px);
+  line-height: 2.1;
+}
+@media (max-width: 780px), (pointer: coarse) {
+  .optics kbd {
+    display: none;
+  }
+  .optics button {
+    font-size: 14px;
+    min-height: 41px;
+    padding: 0 11px;
+    gap: 4px;
+  }
+  .scope-bottom {
+    bottom: 6vh;
+    gap: 7px;
+  }
+  .telescope p {
+    display: none;
+  }
+  #lift-meter {
+    right: 3.8vw;
+    gap: 5px;
+  }
+  #lift-meter span {
+    font-size: 12px;
+  }
+  #lift-meter > div {
+    height: 74px;
+  }
+}
+@media (max-width: 560px) {
+  #aerie-ui .hud-bottom {
+    gap: 8px;
+  }
+  #aerie-ui #interact {
+    left: 50%;
+    bottom: 32%;
+  }
+  .scope-bottom {
+    width: 100%;
+    bottom: calc(6vh + env(safe-area-inset-bottom));
+  }
+  .scope-bottom .optics {
+    gap: 3px;
+  }
+  .scope-bottom .optics .icon {
+    width: 16px;
+  }
+  .optics button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  #landmark {
+    margin-bottom: 4px;
+  }
+  #lift-meter {
+    top: 57%;
+  }
+  .telescope {
+    background: radial-gradient(ellipse 85% 72% at center, transparent 45%, #031622a3 77%, #020f1b 95%);
+  }
+}
+@media (max-height: 520px) {
+  .scope-north {
+    top: 5vh;
+    font-size: 13px;
+  }
+  .scope-bottom {
+    bottom: 3.3vh;
+    gap: 5px;
+  }
+  .optics button {
+    min-height: 36px;
+    font-size: 13px;
+  }
+  #landmark {
+    font-size: 17px;
+    margin-bottom: 1px;
+  }
+  #lift-meter {
+    top: 44%;
+  }
+  #aerie-ui .hud-bottom {
+    gap: 7px;
+  }
+  #aerie-ui #interact {
+    left: 54%;
+    bottom: 24%;
+  }
+  .reticle {
+    width: 33vmin;
+  }
+}
+
+body[data-pane='play']:has(#aerie-ui) #notice {
+  inset: auto 0 11.7%;
+  width: max-content;
+  margin: auto;
+  max-width: 83vw;
+  padding-inline: clamp(23px, 6.6vw, 112px);
+}
+body:not([data-pane='play']):has(#aerie-ui) #notice,
+body:has(#hud.no-hud) #notice {
+  visibility: hidden;
+}
+body:has(.telescope) #notice {
+  bottom: 22%;
+}
+.wishes {
+  margin-top: 19px;
+  border-block: 1px solid #e6d9ac42;
+  padding: 14px 0;
+}
+.wishes summary {
+  cursor: pointer;
+  font: 600 19px/1.6 var(--serif);
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+.wishes > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 18px 0 8px;
+}
+.wishes > div b {
+  font:
+    500 17px/1.8 Georgia,
+    serif;
+  color: #9ad5d4;
+  border-top: 1px solid #9ad5d47a;
+}
+.wishes p {
+  margin: 0;
+  color: #ffefcd;
+}
+.wishes small {
+  display: block;
+  color: #ccdedb;
+  font-size: 0.92em;
+  line-height: 1.75;
+  margin-top: 3px;
+}
+.wind-chart-key {
+  padding: 9px 0 12px;
+  max-width: 24em;
+  font-size: 14px;
+}
+.wind-chart-key b {
+  display: block;
+  margin: 10px 0 5px;
+  color: #ffebbe;
+}
+.wind-chart-key span {
+  color: #d2edee;
+}
+@media (pointer: coarse), (max-width: 750px) {
+  body[data-pane='play']:has(#aerie-ui) #notice {
+    bottom: 31%;
+    font-size: 13px;
+    max-width: 93vw;
+  }
+  body[data-pane='play']:has(#aerie-ui #interact:not([hidden])) #notice {
+    bottom: 40%;
+  }
+}
+@media (max-height: 500px) {
+  body[data-pane='play']:has(#aerie-ui) #notice {
+    bottom: 8%;
+    font-size: 12px;
+    max-width: 62vw;
+  }
+}
+#aerie-ui #jump .icon {
+  transform: none;
+  width: 29px;
+  height: 29px;
+}
