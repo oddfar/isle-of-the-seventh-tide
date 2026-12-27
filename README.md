@@ -1,5 +1,7 @@
 # 孤魂岛：第七次潮汐
 
+**[在线试玩 · 踏上海岛](https://oddfar.github.io/isle-of-the-seventh-tide/)**　推荐使用支持 WebGL 2 的桌面 Chrome。
+
 许汐在风铃坡醒来。她的发带向左飘，树上铜铃的红绸却向右飘。小路尽头，一位婆婆递来一条刚烤好的鱼。
 
 **这一次，你接吗？**
@@ -29,6 +31,8 @@ npm run play
 ![从风车垭展开纸鸢，循着金色纸燕飞向海岸](docs/纸鸢滑翔.png)
 
 ## 网页和离线版
+
+推送到 `master` 后，[发布工作流](.github/workflows/pages.yml) 会运行单元测试与剧情复验，通过后构建游戏并将 `dist/` 发布到 GitHub Pages。
 
 - **静态网页**　`npm run build` 生成 `dist/`。发布时上传其中的全部文件，让 `index.html` 位于站点根目录。资源使用相对路径，无需后端或数据库。
 - **离线单页**　`npm run offline` 在项目根目录生成 `孤魂岛.html`，双击即可玩。脚本、画面和音频都嵌入这个文件。
